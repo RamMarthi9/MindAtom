@@ -15,6 +15,28 @@ The production function must never write an account database or generate a PIN p
 
 ## Provisioning and settings
 
+### Current provisioning state
+
+As of November 29, 2026, both provider plugins are available. Neon provisioning succeeded under the verified Free plan; Vercel requests to the intended workspace return HTTP 403 because its workspace grant is missing. The canonical application schema is initialized, with no account or progress rows seeded. No Vercel project, production website URL, or working online account flow has been verified yet.
+
+| Resource | Verified value |
+| --- | --- |
+| Neon organization | `Ram`, `org-old-water-82945713`, plan `free` |
+| Neon project | `SQLFlashCards`, `curly-night-94282919` |
+| Database version and region | PostgreSQL 17; Singapore, `aws-ap-southeast-1` |
+| Production branch | `production`, `br-morning-band-bi4xexlh` |
+| Database and owner role | `sqlflashcards`; `sqlflashcards_owner` |
+| Application schema | `sqlflashcards`, schema version 1 and pepper marker initialized transactionally; account, session, progress, and attempt-limit tables with indexes |
+| Backup role | `sqlflashcards_backup`, read-only access scoped to this database/schema and current/future tables; GitHub secret pending |
+| Compute endpoint | `ep-bold-waterfall-bic9mlyh`; minimum and maximum 0.25 CU |
+| Restore history | 21,600 seconds (six hours), confirmed in project settings |
+| Idle suspension | Returned `suspend_timeout_seconds=0`, which selects the Free plan's five-minute default |
+| Intended Vercel workspace | `rammarthi9s-projects`, `team_6pW6G8ol6ArDKHBxXRK3PTsl`; workspace grant pending |
+
+The production PIN pepper and a separate backup-encryption key have been generated and retained in a Windows-user DPAPI-encrypted file outside the repository. Their values are not recorded here. The read-only backup role is created, but its connection is not yet configured as a GitHub secret. Queries confirmed schema version 1, zero account/progress rows, backup schema USAGE and table SELECT, no INSERT/DELETE, and no neon_superuser membership. Vercel production environment settings, private backup repository secrets, backup activation, and a production restore drill remain pending. Windows-user encryption protects the local recovery copy; retain a separately recoverable private copy before relying on it for production recovery.
+
+### Deployment procedure
+
 1. Connect the intended Vercel and Neon accounts, confirm their free plans, and create a dedicated Neon **PostgreSQL 17** database. Match the database region to the Vercel function region where available. Do not purchase services or upgrade a plan without a new budget instruction.
 2. Create the Vercel project from `RamMarthi9/SQLFlashCards`. Use the repository's `vercel.json`, **Node 24** for the Vercel runtime, build command `npm run build`, and output directory `dist`. Development and CI also support Node 22 through `.nvmrc`; do not select an unsupported runtime merely because a newer local version exists. The function entry is `api/[...path].js`, backed by the built server handler and bundled catalogue. Publish reviewed source only; record the commit, deployment URL, and outcome in status.
 3. Set the following values in **Vercel Production** environment settings, never as `VITE_*` variables or checked-in files. The adapter requires Vercel production execution and rejects API requests in Preview deployments. Do not give previews the production database connection or PIN pepper.
@@ -36,6 +58,8 @@ The PostgreSQL store initializes its `sqlflashcards` schema transactionally, val
 ## Free-plan operating limits
 
 Neon's Free restore history is limited to **six hours or 1 GB of changes**, whichever is reached first. This is useful for recent mistakes but does not replace a retained export. Confirm the actual project setting rather than assuming it was activated. Longer restore history and scheduled provider snapshots may require a paid plan, which is not authorized. See [Neon's history-window documentation](https://neon.com/docs/postgres/backup-restore/history-window).
+
+On Free, compute automatically suspends after five minutes without activity. The API value `suspend_timeout_seconds=0` means the plan default; it does not disable suspension. An explicit 300-second setting was rejected during provisioning because Free does not permit changing the interval, so the project was created with the permitted default and no plan upgrade. See [Neon's scale-to-zero guide](https://neon.com/docs/guides/scale-to-zero-guide) and [endpoint API reference](https://neon.com/docs/reference/api/endpoints/update-project-endpoint). This confirms the setting's meaning; an observed idle transition has not yet been recorded.
 
 Monitor Vercel, Neon, and private GitHub Actions usage against their free allowances. Quotas can pause service or backup execution; persistent storage means data survives function restarts and redeployments, not unlimited capacity or guaranteed availability. Keep paid spending disabled and report quota problems before considering an upgrade. Recheck provider limits when provisioning rather than relying on this document as a pricing guarantee.
 

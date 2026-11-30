@@ -48,7 +48,7 @@ flowchart TD
 | Node API | Authenticate sessions, validate requests, enforce account ownership, and commit records. | Same-origin session and progress endpoints, PIN hashing, attempt limits, and server timestamps. |
 | Account database | Keep accounts, sessions, attempt limits, and account/topic progress privately. | Neon PostgreSQL for Vercel; a persistent SQLite file for local development. Both enforce account ownership and transactional saves. |
 | Legacy IndexedDB | Preserve prior browser-only progress for optional import. | `sqlflashcards`, version 1, `topicProgress`; never automatically assigned to an account or deleted by import. |
-| Website hosting | Serve the UI and API over HTTPS with external durable storage. | Vercel deployment configuration plus private Neon database; live status is recorded separately. |
+| Website hosting | Serve the UI and API over HTTPS with external durable storage. | Online on Vercel Hobby with private Neon Free storage; live HTTP account/progress evidence is recorded in status. |
 | Backups | Recover records after accidental loss or corruption. | Neon restore history plus daily encrypted exports retained 30 days in a separate private GitHub repository's Actions artifacts; reviewed workflow code is SHA-pinned, and activation and restore tests are release requirements. |
 | Android package | Open the hosted web experience through a Trusted Web Activity, built using Bubblewrap. | Planned; no Android package. |
 

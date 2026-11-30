@@ -469,7 +469,7 @@ Keep the typecheck, lint, test, and client/server build pipeline, including real
 
 1. **Implemented:** validated content with six starter cards, topic/card navigation, the mockup's visual direction, question/reveal, and four inline learning sections. All 14 topics are listed; content authoring for the remaining topics is still outstanding.
 2. **Implemented:** explicit topic coverage, filters, summary, and the initial browser persistence adapter. The account extension makes authenticated server storage authoritative and retains that browser adapter only for explicit import. See status for actual automated and real-browser verification.
-3. Complete the free-plan Vercel/Neon deployment, verify two-account HTTPS persistence, activate encrypted daily backups, and test restoration. Prepared source/configuration and successful live release are separate states in status.
+3. **Deployed and verified by HTTP:** Vercel Hobby/Neon Free hosting, separate account progress, explicit completed/incomplete writes, production encrypted backup, isolated restoration, and enabled daily scheduling. Complete separate browser visual/mobile/keyboard checks when browser access is available. Exact production source, run results, and verification boundaries remain in status.
 4. Finalize review qualification and feedback, then add durable review commands, event history, and count projections.
 5. Finalize schedule/proficiency policies, add due views and assessed levels, and verify their edge cases.
 6. Add the Bubblewrap/TWA Android package after the hosted service is verified. Account synchronization uses the server; native/offline storage is not introduced implicitly by packaging.

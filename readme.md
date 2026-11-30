@@ -4,9 +4,15 @@ SQLFlashCards is a SQL learning app being built around short flashcards, syllabu
 
 **First working flashcard flow.** Choose a topic, read a question, reveal its answer, explore Definition, Concept, Examples, and Syntax, and move between cards. Six starter cards cover SELECT, DISTINCT, WHERE, NULL, INNER JOIN, and LEFT JOIN. All 14 syllabus topics are listed; the other 11 show Content coming soon. Sign up with a unique name and four-digit PIN, then save completed/incomplete topics separately in your account. Signing in to the same server from another browser restores your progress. Reminders, revision counts, and proficiency scoring are future work.
 
+## Try the online app
+
+Open **[SQLFlashCards](https://sqlflashcards-rammarthi9.vercel.app)**. Sign up with a unique name and four-digit PIN, open Basic queries or Joins, and mark a topic completed. Refresh, then sign out and back in to check that it stays saved. Create a second account to confirm its progress is separate. Local testing accounts are not copied online.
+
+The website uses Vercel Hobby and Neon Free. Daily encrypted backups are enabled for 08:47 India time (03:17 UTC), retained for 30 days in a private repository; a production backup and isolated restoration passed on November 29, 2026. Provider quotas and delayed scheduled jobs can affect availability. See the [deployment runbook](docs/project-artifacts/deployment.md) for verification evidence and recovery instructions.
+
 ## Run locally
 
-Use Node.js 22.13 or newer within Node 22, Node 24, or Node 26 and newer, with npm 10 or newer. The `.nvmrc` selects Node 22. Run these commands from the `SQLFlashCards` repository root:
+Use Node.js 22.13 or newer within Node 22, or Node 24, with npm 10 or newer. The `.nvmrc` selects Node 22; Vercel uses Node 24. Run these commands from the `SQLFlashCards` repository root:
 
 ```sh
 npm ci
@@ -66,7 +72,7 @@ The online deployment uses **Vercel for the website and Node API**, with **Neon 
 
 Follow the [Vercel deployment and backup runbook](docs/project-artifacts/deployment.md) to connect free accounts, create a PostgreSQL 17 database, configure Vercel Node 24 and production-only `DATABASE_URL`, `APP_ORIGIN`, `SQLFLASHCARDS_PIN_PEPPER`, and `NODEJS_HELPERS=0`, then deploy reviewed source. Preview APIs are disabled. The repository includes the function entry and hosting configuration; [Project status](docs/project-artifacts/status.md) records whether deployment has actually succeeded.
 
-Daily backups export the database directly into authenticated encryption and retain artifacts for 30 days in the separate private [SQLFlashCards-backups repository](https://github.com/RamMarthi9/SQLFlashCards-backups). Configure `BACKUP_DATABASE_URL` and a separate `BACKUP_ENCRYPTION_KEY` there, run the documented backup/restore drill, and enable its reviewed scheduled workflow. The public source repository provides reusable backup code only; configuration alone is not evidence of a successful backup. Keep the PIN pepper and encryption key recoverable separately.
+Daily backups export the database directly into authenticated encryption and retain artifacts for 30 days in the separate private [SQLFlashCards-backups repository](https://github.com/RamMarthi9/SQLFlashCards-backups). Its read-only connection and separate encryption key are configured, and the daily schedule is enabled after a successful production backup and isolated restore drill. The public source repository provides reusable backup code only. Keep the PIN pepper and encryption key recoverable separately, and check successful-run and artifact age as described in the runbook.
 
 For alternative standalone SQLite hosting, the server needs a Node host with persistent storage. A static-only deployment is insufficient for accounts and progress. Build with `npm run build`, then configure `APP_ORIGIN` to the exact HTTPS website origin, `SQLFLASHCARDS_PIN_PEPPER` to a private secret of at least 32 characters, and `DATA_DIR` to a durable directory before using `npm start`. Set `HOST` and `PORT` for the deployment network. Keep the same pepper when reusing the database and establish consistent backups and a tested restore procedure. Local `npm run preview` is a test server, not a production deployment.
 
@@ -84,7 +90,7 @@ src/
   styles.css            Shared page styles
   test/setup.ts         Test environment setup
 server/                 Shared account API, local SQLite and hosted PostgreSQL stores, tests
-api/                    Vercel function entry
+api/                    Vercel account and nested topic-progress function entries
 scripts/                Development launcher, encrypted backups, and guarded restore tools
 docs/project-artifacts/
   README.md             Artifact index and maintenance workflow

@@ -17,7 +17,7 @@ The production function must never write an account database or generate a PIN p
 
 ### Current provisioning state
 
-As of November 29, 2026, Vercel workspace access is approved and the first production deployment is ready on the free Hobby plan at [SQLFlashCards](https://sqlflashcards-rammarthi9.vercel.app). Neon is on its verified Free plan. HTTPS loading, account sign-in, separate progress reads, and secure cookie flags passed HTTP checks. Live testing found that nested topic writes needed an explicit Vercel function route; that correction is awaiting deployment verification. Two dedicated release-test accounts verify storage independently of local SQLite data. Daily encrypted backups are enabled after a successful production backup and isolated restore drill.
+As of November 30, 2026, the production website is online on Vercel Hobby at [SQLFlashCards](https://sqlflashcards-rammarthi9.vercel.app), with Neon Free storage. Deployment `dpl_9kWr9mfhA9T3Lv3xYgZrmAj6xgAq` serves checked source `981b30c1acc9a09b32830bff648050627db4fcc8`. HTTPS loading, sign-up, two-account sign-in and progress isolation, secure cookie flags, nested completion/reopening writes, sign-out, fresh sign-in, and rejected unauthorized/cross-origin requests passed real HTTP checks. Saved progress also passed verification after a fresh deployment and the overnight interval. Live testing identified and corrected the missing nested topic-write function route. Production credentials are absent from fetched browser assets and are configured only for Production. Daily encrypted backups are enabled after a successful production backup and isolated restore drill. Native browser automation was unavailable, so visual, viewport, keyboard, and browser-refresh interaction checks remain manual verification items.
 
 | Resource | Verified value |
 | --- | --- |
@@ -27,7 +27,7 @@ As of November 29, 2026, Vercel workspace access is approved and the first produ
 | Production branch | `production`, `br-morning-band-bi4xexlh` |
 | Database and owner role | `sqlflashcards`; `sqlflashcards_owner` |
 | Application schema | `sqlflashcards`, schema version 1 and pepper marker initialized transactionally; account, session, progress, and attempt-limit tables with indexes |
-| Backup role | `sqlflashcards_backup`, read-only access scoped to this database/schema and current/future tables; GitHub secret pending |
+| Backup role | `sqlflashcards_backup`, read-only access scoped to this database/schema and current/future tables; configured only in the private backup repository |
 | Compute endpoint | `ep-bold-waterfall-bic9mlyh`; minimum and maximum 0.25 CU |
 | Restore history | 21,600 seconds (six hours), confirmed in project settings |
 | Idle suspension | Returned `suspend_timeout_seconds=0`, which selects the Free plan's five-minute default |
@@ -111,6 +111,8 @@ node scripts/backup-crypto.mjs decrypt <encrypted-archive> <new-private-dump-fil
 
 4. Confirm the restored sessions table is empty. Point an isolated application instance at the restored database with the **original PIN pepper**. Verify schema/pepper acceptance, fresh account sign-in, expected completion/incompletion values, and separation between two accounts. Test a new write and fresh sign-in. Record the archive/run ID, time, target identity without credentials, counts or expected test results, and outcome in status.
 5. For an actual recovery, compare the restored data against the recovery objective before switching the production `DATABASE_URL`; redeploy and repeat the HTTPS checks. Preserve the previous database until recovery is verified. Do not overwrite production merely to test restoration.
+
+The private `restore-drill.yml` workflow can download a backup by its run ID and execute this procedure, with two dedicated account fixtures. Its temporary restore URL, database name, original pepper, and fixture secrets were removed after the November 29 drill. Supply those privately again for a future drill and use a new empty database; the verified `sqlflashcards_restore_20261129` database is populated and must not be reused as an empty restore target.
 
 An export restores the database snapshot time; later changes are absent. Consider Neon point-in-time recovery for incidents within its retained history, while keeping the encrypted export path for an older or independent restore. Provider restore operations and destination changes must be explicit and verified.
 

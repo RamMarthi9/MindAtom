@@ -6,7 +6,18 @@ Open [the interactive wireframes](deck-wireframes.html) in a browser. Use the sc
 
 The supplied MindAtom logo remains the canonical asset. The [original learning mockup](app-design-reference.png) remains unchanged. This new reference defines the proposed deck navigation around the existing learning experience.
 
-Static previews: [desktop home](deck-wireframe-desktop.png) and [mobile home](deck-wireframe-mobile.png). The interactive file contains the remaining screens and states.
+Earlier prototype-generated previews: [desktop home](deck-wireframe-desktop.png) and [mobile home](deck-wireframe-mobile.png). These remain preserved alongside the user-supplied references below. The interactive file contains the remaining screens and states.
+
+## User-supplied Home screen references
+
+On November 30, 2026, the user supplied the following screenshots, identified the first as the web-app wireframe and the second as the Android wireframe, and requested that they be saved for further processing. These are the current user-supplied Home layout references. Both files are stored unchanged; the original learning mockup, MindAtom logo, and earlier prototype previews remain separate artifacts.
+
+| Target | Canonical image | Supplied attachment |
+| --- | --- | --- |
+| Web app | [Web Home wireframe](mindatom-home-web-wireframe.png) | `AIR_Screenshot_2026-11-30_15-13-11.png` |
+| Android | [Android Home wireframe](mindatom-home-android-wireframe.png) | `AIR_Screenshot_2026-11-30_15-13-30.png` |
+
+The web layout places the two learning choices side by side; the Android layout wraps navigation and stacks the choices. Both show the MindAtom logo, Home/Discover/My collection/Create deck navigation, and the initial SQL Flashcards deck. “Demo learner” is an illustrative account label. Discovery, collections, PDF creation and sharing are proposed features, and the Android image is a design reference rather than evidence of a built Android package. Use the interactive prototype and implementation handoff below for the other screens and states; saving these images does not authorize feature implementation.
 
 ## Scope and assumptions
 

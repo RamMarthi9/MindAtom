@@ -5,6 +5,7 @@ This folder is the canonical home for the project's design documents, learning s
 | Artifact | What it contains | Update when |
 | --- | --- | --- |
 | [Deck experience wireframes](deck-wireframes.html) and [screen guide](deck-wireframe-guide.md) | Interactive desktop/mobile proposal for Home, Discover, My collection, PDF creation, review and study. | Proposed navigation or state handling changes; does not describe enabled features. |
+| User-supplied Home wireframes: [web](mindatom-home-web-wireframe.png) and [Android](mindatom-home-android-wireframe.png) | Exact screenshots supplied on November 30, 2026 for future implementation; provenance and scope are in the [screen guide](deck-wireframe-guide.md#user-supplied-home-screen-references). | Preserve these originals when adding later revisions. |
 | [Deck platform design](deck-platform-design.md) | Proposed subjects, owner/deck/card identities, private PDFs, public revisions, search and safe migration. | Deck architecture, privacy or processing decisions change. |
 | [Deck implementation prompts](deck-implementation-prompts.md) | Six bounded implementation stages and the grounded PDF-to-card model prompt. | Stage scope or acceptance criteria change. |
 | [Project status](status.md) | Completed work, next step, open decisions, verification evidence, and change history. | A stage progresses, a decision is resolved, or verification results change. |

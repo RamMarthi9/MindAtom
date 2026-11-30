@@ -41,6 +41,10 @@ Left Join is implemented as a starter card, while the count of 3 and the highlig
 
 ## Module boundaries
 
+### Proposed multi-subject deck boundary
+
+The November 30 [deck platform design](deck-platform-design.md) extends the requested product scope beyond the current SQL-only catalogue while retaining SQL Flashcards as the only initial public seed. It specifies owner/deck/card identity, private PDF processing, shared-deck discovery and explicit publication. Curated SQL content stays versioned in Git; proposed user-authored/generated content and source documents belong in private server/object storage, with access-controlled published card snapshots. This supersedes any inference that future user-created decks must be SQL-only; it does not enable new subjects or services in the current implementation. Existing account/session identities, SQL aliases, source content and progress must survive the future migration. Follow the [staged prompts](deck-implementation-prompts.md) only when their implementation stage is requested.
+
 `src/main.tsx` mounts React. `src/app/` contains account/session handling, the screen host, routes, topic and learning screens, content rendering, styling, and interaction tests. `src/content/` owns the JSON catalogue and its validation. `src/app/useTopicProgress.ts` coordinates completion; `src/domain/progress.ts` defines its contracts. `src/storage/httpProgress.ts` is the authoritative account repository; `src/storage/indexedDbProgress.ts` reads the previous browser-only store for explicit import. `server/` owns authentication, request validation, and the SQLite/PostgreSQL stores; `api/` adapts the handler to Vercel through the single-segment `api/[...path].js` entry and explicit nested `api/progress/[topicId].js` entry. Both export the same compiled production adapter. The standalone server also serves built assets for local preview. Backup tooling belongs in `scripts/` and its workflow in `.github/workflows/`. Shared styling lives in `src/styles.css`; test setup lives in `src/test/`. Keep design and status artifacts in `docs/project-artifacts/`.
 
 The current progress feature and later stages use these boundaries:

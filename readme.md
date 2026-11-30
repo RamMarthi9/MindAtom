@@ -130,6 +130,21 @@ All design, status, syllabus, and visual reference artifacts live in [Project ar
 
 The separate [SQL syllabus index](docs/project-artifacts/sql-syllabus-index.md) contains numbered subtopics, learning outcomes, prerequisites, and source references.
 
+## Proposed web and Android wireframes
+
+The user-supplied [web Home wireframe](docs/project-artifacts/mindatom-home-web-wireframe.png) and [Android Home wireframe](docs/project-artifacts/mindatom-home-android-wireframe.png), received November 30, 2026, are saved unchanged for future implementation. They illustrate the proposed Home, Discover, My collection, and Create deck experience. These screens, PDF generation, and sharing are design proposals; an Android package has not been built.
+
+<details>
+<summary>Preview the web and Android wireframes</summary>
+
+| Web app | Android |
+| --- | --- |
+| <img src="docs/project-artifacts/mindatom-home-web-wireframe.png" alt="Proposed MindAtom web Home screen with side-by-side study and deck creation choices" width="560"> | <img src="docs/project-artifacts/mindatom-home-android-wireframe.png" alt="Proposed MindAtom Android Home screen with wrapped navigation and stacked learning choices" width="220"> |
+
+</details>
+
+See the [screen guide and source notes](docs/project-artifacts/deck-wireframe-guide.md#user-supplied-home-screen-references), [interactive wireframes](docs/project-artifacts/deck-wireframes.html), [deck platform design](docs/project-artifacts/deck-platform-design.md), and [staged implementation prompts](docs/project-artifacts/deck-implementation-prompts.md). The original learning mockup and earlier prototype previews remain preserved in [Project artifacts](docs/project-artifacts/README.md).
+
 ## Contributing
 
 Implement only the requested stage. Inspect the repository first, work on a small branch, and open a reviewable PR. Include changed files, executed checks, checks that could not run, manual verification steps, and outstanding issues. Keep the dependency lockfile and documentation current; fix failing checks without disabling them or weakening tests.

@@ -1,6 +1,6 @@
-# SQLFlashCards High Level Design
+# MindAtom High Level Design
 
-SQLFlashCards uses a shared React and TypeScript learning interface and a Node.js account service. It teaches SQL through flashcards and tracks each account's syllabus completion in a server database. The Android delivery plan reuses the web interface; an Android package is not yet built.
+MindAtom uses a shared React and TypeScript learning interface and a Node.js account service. It teaches SQL through flashcards and tracks each account's syllabus completion in a server database. The Android delivery plan reuses the web interface; an Android package is not yet built.
 
 This design follows the [architecture decisions](architecture.md), [14-topic syllabus](syllabus.md), and [user's visual mockup](app-design-reference.png). The learning flow includes all 14 topic headings, six starter cards across Basic queries, Filtering, and Joins, answer reveal, inline learning sections, and card navigation. The other 11 topics show Content coming soon. The account stage adds simple name-and-four-digit-PIN sign-up/sign-in and server-owned Completed/Incomplete records, retaining the existing filters and summary. The hosting path uses Vercel and Neon; its deployment and backup evidence are tracked in [Project status](status.md). Review rules and Android packaging remain planned. See [Account and progress design](account-progress.md) for the account/API boundary and operational requirements.
 
@@ -9,6 +9,8 @@ See the [Low level design](lld.md) for implemented component and storage contrac
 The separate [SQL syllabus index](sql-syllabus-index.md) expands the same 14 learning modules into numbered subtopics with outcomes and source references. Starter cards map explicitly to that index; their availability does not mean a learner has completed those topics or that the full curriculum has been authored.
 
 ## Product scope
+
+The product is **MindAtom - One concept at a time.** The [branding reference](branding.md) supplies the new identity and logo; the original mockup still governs the learning layout. Branding is shared by the website and the future Android wrapper. This rename does not expand the curriculum beyond SQL or create a native Android package.
 
 The learning experience will provide topic selection, questions and answer reveal, Definition, Concept, Examples, and Syntax sections, performance feedback, covered/uncovered topics, revision counts, and proficiency levels. Revision scheduling must support the requested 1, 3, 5, 7, 20, and 30 day rule once its timing semantics are defined.
 

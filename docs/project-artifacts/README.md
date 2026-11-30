@@ -1,4 +1,4 @@
-# SQLFlashCards Project Artifacts
+# MindAtom Project Artifacts
 
 This folder is the canonical home for the project's design documents, learning scope, visual references, and progress record. Maintain these artifacts alongside future project changes so they describe both the working app and the agreed next steps accurately.
 
@@ -12,7 +12,8 @@ This folder is the canonical home for the project's design documents, learning s
 | [Vercel deployment and backups](deployment.md) | Free-plan hosting, private Neon storage, deployment settings, encrypted backups, restoration, and release checks. | Hosting access, deployment state, secrets, backup policy, or restore evidence changes. |
 | [Planned syllabus](syllabus.md) | The 14-topic general SQL learning scope and example card. | Topic scope, coverage semantics, or educational requirements change. |
 | [SQL syllabus index](sql-syllabus-index.md) | Numbered subtopics, prerequisites, outcomes, keyword lookup, and primary source references for the 14 modules. | Detailed learning scope or supporting references change. |
-| [App mockup](app-design-reference.png) | The user's visual reference for Android and web. | The user supplies or approves a revised visual reference. |
+| [Branding reference](branding.md) | MindAtom name, tagline, supplied logo, and compatibility boundaries. | Product identity or brand assets change. |
+| [Original app mockup](app-design-reference.png) | The preserved SQLFlashCards layout reference for Android and web; its former name/logo are superseded by the branding reference. | Keep this original intact when adding a new reference. |
 
 The HLD and LLD distinguish the working flashcard flow and account-owned completion from planned review and proficiency. The deployment runbook records the Vercel/Neon hosting path and separates prepared configuration from verified live delivery. The account design records the move from browser-only storage to a server database; legacy browser progress is imported only explicitly. Start with [Project status](status.md) for implementation and verification evidence. Run commands and test instructions remain in the [repository README](../../readme.md).
 

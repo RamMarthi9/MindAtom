@@ -1,6 +1,6 @@
 # Architecture
 
-SQLFlashCards uses a staged implementation. This document records the agreed architecture and distinguishes the working learning flow and saved topic completion from future review and delivery features.
+MindAtom uses a staged implementation. This document records the agreed architecture and distinguishes the working learning flow and saved topic completion from future review and delivery features.
 
 ## Current implementation scope
 
@@ -28,16 +28,16 @@ The November 25 hosting decision is Vercel for the website and Node API, with Ne
 
 The user supplied this mockup on November 19, 2026 as the intended visual direction for both the Android app and the web browser experience.
 
-![SQLFlashCards mockup showing a Left Join topic card, four learning sections, revision count, and proficiency levels](app-design-reference.png)
+![Original SQLFlashCards mockup showing a Left Join topic card, four learning sections, revision count, and proficiency levels](app-design-reference.png)
 
-- Use a light lavender background, purple gradients, large rounded cards, soft shadows, bold dark text, and the SQLFlashCards name with a stacked-card logo.
+- Use a light lavender background, purple gradients, large rounded cards, soft shadows, and bold dark text. The November 30 [branding reference](branding.md) supersedes the original mockup's name and stacked-card logo: display MindAtom, "One concept at a time.", and the supplied atom/brain logo.
 - Place a prominent purple topic card below the header, with the topic name and an explanatory visual. The example shows Left Join with the entire left circle shaded green, including the overlap.
 - Arrange four large learning tiles in two columns: Definition in coral, Concept in yellow, Examples in mint green, and Syntax in blue. Pair each label with a simple icon.
 - Show a separate Number of revisions row with a revision icon and a prominent purple count badge.
 - Show Proficiency below it, with Beginner, Intermediate, and Expert levels and a purple highlight for the current level.
 - Preserve this visual hierarchy across Android and web, adapting sizing and spacing to the screen while keeping text readable and controls easy to tap.
 
-Left Join is implemented as a starter card, while the count of 3 and the highlighted Intermediate level remain illustrative mockup values. The current screen uses the reference's colour palette, hero, section tiles, and join diagram, adding question/reveal and bounded previous/next navigation. Tiles toggle one inline panel; Close returns focus to the originating tile. Revision and proficiency widgets remain hidden until the relevant persistence and scoring policies are implemented. The original reference image is preserved.
+Left Join is implemented as a starter card, while the count of 3 and the highlighted Intermediate level remain illustrative mockup values. The current screen uses the reference's colour palette, hero, section tiles, and join diagram, adding question/reveal and bounded previous/next navigation. Tiles toggle one inline panel; Close returns focus to the originating tile. Revision and proficiency widgets remain hidden until the relevant persistence and scoring policies are implemented. The original reference image is preserved. The user's separate MindAtom logo is the canonical branding asset for the account screen, learning header, and browser icons; the SQL teaching scope is unchanged.
 
 ## Module boundaries
 
@@ -79,4 +79,4 @@ Use `npm ci` for reproducible installs from the committed lockfile. Run `npm run
 
 Use small branches and reviewable PRs. Each stage report must include changed files, check evidence, manual verification instructions, outstanding issues, and a branch/commit or PR link. Update documentation when behavior changes.
 
-Keep secrets, signing keys, account databases, and learner records out of Git. The public source repository stores lesson content, tests, and documents. A separate private `SQLFlashCards-backups` repository holds backup secrets and retains only encrypted archives as expiring Actions artifacts, never Git commits. Its scheduled caller pins reviewed public workflow code to a full commit SHA. Local development keeps its database and private PIN pepper in ignored `user-data/`. Vercel uses a private database connection and stable PIN pepper; no account writes depend on function-local files. Neon PostgreSQL and local SQLite are infrastructure choices, not teaching dialects. A four-digit PIN is a deliberately limited credential, protected by slow hashing, a server-side pepper, and attempt limits; it is not suitable for sensitive records. See the [deployment runbook](deployment.md) for free-plan limits, secret handling, backup activation, restoration, and release checks. Stronger authentication/recovery and Android packaging remain future work.
+Keep secrets, signing keys, account databases, and learner records out of Git. The public source repository stores lesson content, tests, and documents. A separate private `MindAtom-backups` repository holds backup secrets and retains only encrypted archives as expiring Actions artifacts, never Git commits. Its scheduled caller pins reviewed public workflow code to a full commit SHA. Local development keeps its database and private PIN pepper in ignored `user-data/`. Vercel uses a private database connection and stable PIN pepper; no account writes depend on function-local files. Neon PostgreSQL and local SQLite are infrastructure choices, not teaching dialects. A four-digit PIN is a deliberately limited credential, protected by slow hashing, a server-side pepper, and attempt limits; it is not suitable for sensitive records. See the [deployment runbook](deployment.md) for free-plan limits, secret handling, backup activation, restoration, and release checks. Stronger authentication/recovery and Android packaging remain future work.

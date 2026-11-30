@@ -27,7 +27,7 @@ Clearing browser site data removes the session cookie and any old local records,
 
 ## HTTP API
 
-The client uses same-origin requests with cookies. Account and progress responses are not publicly cached. Mutations require JSON, an allowed `Origin`, and `X-SQLFlashCards-Request: 1`; the server does not enable cross-origin access. Progress requests also carry `X-Account-ID` matching the authenticated account.
+The client uses same-origin requests with cookies. Account and progress responses are not publicly cached. Mutations require JSON, an allowed `Origin`, and `X-MindAtom-Request: 1` (the legacy `X-SQLFlashCards-Request: 1` remains accepted for already-open clients); the server does not enable cross-origin access. Progress requests also carry `X-Account-ID` matching the authenticated account.
 
 | Method and path | Request | Response and responsibility |
 | --- | --- | --- |
@@ -52,6 +52,8 @@ Production HTTPS is required to protect credentials and cookies in transit. Do n
 
 ## Existing browser progress
 
+The MindAtom rename preserves existing account IDs, PIN verifiers, session compatibility, topic IDs, and storage namespaces. It does not create a new account database. Legacy browser import remains tied to its original browser origin; signing in at a new hostname retrieves server-owned progress, while cookies and old IndexedDB do not move between origins automatically. See the [branding compatibility record](branding.md#compatibility-and-data-preservation).
+
 Legacy progress in IndexedDB is not automatically assigned to an account, because a browser may be shared. A signed-in learner can explicitly import their own saved browser progress. Import preserves the original IndexedDB records, skips retired/unavailable new completion as appropriate, and never overwrites a topic record already present in the account. Each new record uses expected version 0 so a concurrent account update also wins. A partial failure can be retried safely; account changes stop the operation from writing into another account.
 
 ## Running and operating the service
@@ -71,7 +73,7 @@ Cookies are scoped by host/path rather than port: development and preview on `12
 | `APP_ORIGIN` | Exact website origin accepted for mutation requests; production requires HTTPS. |
 | `DATA_DIR` | SQLite data directory for standalone/local operation; defaults to ignored `user-data/`. Not a Vercel persistence mechanism. |
 | `DATABASE_URL` | Private Neon pooled TLS connection for the Vercel PostgreSQL store. Never exposed as a browser build variable. |
-| `SQLFLASHCARDS_PIN_PEPPER` | Private secret of at least 32 characters. Production requires an explicit value. Development generates and retains `user-data/pin-pepper` if no value is supplied. |
+| `MINDATOM_PIN_PEPPER` | Preferred setting; the legacy `SQLFLASHCARDS_PIN_PEPPER` remains accepted. Retain exactly the same value when renaming the setting. Private secret of at least 32 characters. Production requires an explicit value. Development generates and retains `user-data/pin-pepper` if no value is supplied. |
 | `API_PORT` | Development launcher override for the API port; does not change the frontend's origin. |
 | `TRUSTED_PROXY_IP` | Optional exact socket-peer IP for one trusted reverse proxy. Only that peer may supply the rightmost `X-Forwarded-For` client address. |
 | `NODEJS_HELPERS` | Set to `0` at build time and runtime through Vercel Production settings to preserve the Node request stream for the shared handler. |

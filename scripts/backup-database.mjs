@@ -11,6 +11,7 @@ try {
   output = destination
   const key = backupKey()
   const { env } = databaseEnvironment(process.env.BACKUP_DATABASE_URL)
+  // The existing data schema is intentionally stable across the MindAtom brand change.
   const job = postgresProcess('pg_dump', ['--no-password', '--format=custom', '--schema=sqlflashcards', '--exclude-table-data=sqlflashcards.sessions', '--no-owner', '--no-acl'], env)
   child = job.child
   child.stdin.end()

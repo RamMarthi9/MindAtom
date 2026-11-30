@@ -4,7 +4,7 @@ type StorageErrorCode = 'unavailable' | 'blocked' | 'migration' | 'corrupt' | 'q
 
 const messages: Record<StorageErrorCode, string> = {
   unavailable: 'Browser storage is unavailable. Allow site storage and try again.',
-  blocked: 'Another tab is blocking saved progress. Close other SQLFlashCards tabs and try again.',
+  blocked: 'Another tab is blocking saved progress. Close other MindAtom tabs and try again.',
   migration: 'This saved progress needs a compatible app version. Reload the app and try again; your data has not been erased.',
   corrupt: 'Saved progress could not be read safely. Your data has been kept; try reloading the app.',
   quota: 'The browser could not save progress because storage is full. Free some browser storage and try again.',

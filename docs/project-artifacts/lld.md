@@ -1,4 +1,4 @@
-# SQLFlashCards Low Level Design
+# MindAtom Low Level Design
 
 This design translates the [HLD](hld.md) and [visual mockup](app-design-reference.png) into React components, content contracts, account-owned completion, and future review flows. The working flow includes validated content, a 14-topic list, six starter cards, hash navigation, question/reveal, four inline sections, and explicit saved topic completion. The account extension uses simple name-and-four-digit-PIN authentication and server persistence. Feedback, review history, revision counts, scheduling, and proficiency contracts remain proposed. The [Account and progress design](account-progress.md) is the detailed account/API reference.
 
@@ -23,6 +23,8 @@ The content hierarchy, tile interaction, hash navigation, explicit topic complet
 These choices make the design concrete without settling the HLD's open learning policies. In particular, a sum of card reviews is not automatically a completed whole-topic revision. The product decisions near the end of this document must be resolved before enabling their dependent features.
 
 ## Screens and mockup mapping
+
+Use the same [MindAtom branding](branding.md) on the account and learning screens: the supplied logo at `/brand/mindatom-logo.png`, the product name MindAtom, and the tagline "One concept at a time.". Page titles, home-link accessible names, metadata, and browser icons use this identity. Preserve the complete supplied image; responsive sizing must not crop or distort it. The original mockup remains the layout reference, with its old brand superseded.
 
 | Route | Screen | Behaviour |
 | --- | --- | --- |

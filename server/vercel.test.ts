@@ -6,9 +6,9 @@ import handler, { vercelClientAddress, vercelConfiguration } from './vercel.js'
 
 const environment = {
   VERCEL: '1', VERCEL_ENV: 'production', NODEJS_HELPERS: '0',
-  APP_ORIGIN: 'https://sqlflashcards.example',
+  APP_ORIGIN: 'https://mindatom.example',
   DATABASE_URL: 'postgresql://unused.example/test',
-  SQLFLASHCARDS_PIN_PEPPER: 'test-only-pepper-with-more-than-32-characters',
+  MINDATOM_PIN_PEPPER: 'test-only-pepper-with-more-than-32-characters',
 }
 afterEach(() => { vi.unstubAllEnvs() })
 
@@ -16,10 +16,16 @@ test('requires an explicit HTTPS production origin, database, pepper, and raw re
   expect(vercelConfiguration(environment).origin).toBe(environment.APP_ORIGIN)
   for (const change of [
     { VERCEL: '0' }, { VERCEL_ENV: 'preview' }, { VERCEL_ENV: 'development' },
-    { APP_ORIGIN: 'http://sqlflashcards.example' }, { APP_ORIGIN: 'https://sqlflashcards.example/path' },
-    { APP_ORIGIN: 'https://user:password@sqlflashcards.example' },
-    { DATABASE_URL: '' }, { SQLFLASHCARDS_PIN_PEPPER: 'short' }, { NODEJS_HELPERS: '1' },
+    { APP_ORIGIN: 'http://mindatom.example' }, { APP_ORIGIN: 'https://mindatom.example/path' },
+    { APP_ORIGIN: 'https://user:password@mindatom.example' },
+    { DATABASE_URL: '' }, { MINDATOM_PIN_PEPPER: 'short' }, { NODEJS_HELPERS: '1' },
   ]) expect(() => vercelConfiguration({ ...environment, ...change })).toThrow()
+})
+
+test('hosted configuration preserves the legacy pepper until provider settings are renamed', () => {
+  const { MINDATOM_PIN_PEPPER, ...legacyEnvironment } = environment
+  expect(vercelConfiguration({ ...legacyEnvironment, SQLFLASHCARDS_PIN_PEPPER: MINDATOM_PIN_PEPPER }).pepper).toBe(MINDATOM_PIN_PEPPER)
+  expect(() => vercelConfiguration({ ...environment, SQLFLASHCARDS_PIN_PEPPER: 'a-different-test-only-secret' })).toThrow()
 })
 
 test('uses only a valid Vercel edge client address, ignoring attacker forwarding chains', () => {

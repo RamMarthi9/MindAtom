@@ -21,15 +21,15 @@ jobs:
       postgres:
         image: postgres:17-bookworm
         env:
-          POSTGRES_USER: sqlflashcards
+          POSTGRES_USER: mindatom
           POSTGRES_PASSWORD: ci-test-password
-          POSTGRES_DB: sqlflashcards_test
+          POSTGRES_DB: mindatom_test
         ports: ["5432:5432"]
         options: >-
-          --health-cmd "pg_isready -U sqlflashcards -d sqlflashcards_test"
+          --health-cmd "pg_isready -U mindatom -d mindatom_test"
           --health-interval 5s --health-timeout 5s --health-retries 10
     env:
-      TEST_DATABASE_URL: postgresql://sqlflashcards:ci-test-password@127.0.0.1:5432/sqlflashcards_test
+      TEST_DATABASE_URL: postgresql://mindatom:ci-test-password@127.0.0.1:5432/mindatom_test
     steps:
       - name: Check out source
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -54,18 +54,18 @@ jobs:
       postgres:
         image: postgres:17-bookworm
         env:
-          POSTGRES_USER: sqlflashcards
+          POSTGRES_USER: mindatom
           POSTGRES_PASSWORD: ci-test-password
-          POSTGRES_DB: sqlflashcards_backup_test
+          POSTGRES_DB: mindatom_backup_test
         options: >-
-          --health-cmd "pg_isready -U sqlflashcards -d sqlflashcards_backup_test"
+          --health-cmd "pg_isready -U mindatom -d mindatom_backup_test"
           --health-interval 5s --health-timeout 5s --health-retries 10
     env:
       PGHOST: postgres
-      PGUSER: sqlflashcards
+      PGUSER: mindatom
       PGPASSWORD: ci-test-password
-      TEST_DATABASE_URL: postgresql://sqlflashcards:ci-test-password@postgres:5432/sqlflashcards_backup_test?sslmode=disable
-      TEST_RESTORE_DATABASE_URL: postgresql://sqlflashcards:ci-test-password@postgres:5432/sqlflashcards_restore_test?sslmode=disable
+      TEST_DATABASE_URL: postgresql://mindatom:ci-test-password@postgres:5432/mindatom_backup_test?sslmode=disable
+      TEST_RESTORE_DATABASE_URL: postgresql://mindatom:ci-test-password@postgres:5432/mindatom_restore_test?sslmode=disable
     steps:
       - name: Check out source
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -79,6 +79,6 @@ jobs:
       - name: Install locked dependencies
         run: npm ci
       - name: Create disposable restore database
-        run: createdb sqlflashcards_restore_test
+        run: createdb mindatom_restore_test
       - name: Verify encrypted backup and empty-target restore
         run: node scripts/backup-integration.mjs

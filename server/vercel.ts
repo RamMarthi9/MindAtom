@@ -2,6 +2,7 @@ import type { IncomingMessage, ServerResponse } from 'node:http'
 import { isIP } from 'node:net'
 import { createAccountHandler } from './handler.js'
 import { PostgresAccountStore } from './postgresStore.js'
+import { configuredPinPepper } from './configuration.js'
 
 export function vercelConfiguration(environment: NodeJS.ProcessEnv) {
   if (environment.VERCEL !== '1') throw new Error('This entry point must run behind Vercel.')
@@ -10,7 +11,7 @@ export function vercelConfiguration(environment: NodeJS.ProcessEnv) {
   const parsed = new URL(origin)
   if (parsed.protocol !== 'https:' || parsed.origin !== origin) throw new Error('Set APP_ORIGIN to the exact production HTTPS origin.')
   const databaseUrl = environment.DATABASE_URL
-  const pepper = environment.SQLFLASHCARDS_PIN_PEPPER
+  const pepper = configuredPinPepper(environment)
   if (!databaseUrl || !pepper || pepper.length < 32) throw new Error('Configure the private production database and PIN pepper.')
   if (environment.NODEJS_HELPERS !== '0') throw new Error('Set NODEJS_HELPERS=0 to preserve bounded raw request parsing.')
   return { origin, databaseUrl, pepper }

@@ -3,7 +3,7 @@ import { loadCatalog, type Catalog } from '../content/catalog'
 import { resolveRoute } from './routes'
 import { TopicListScreen } from './screens/TopicListScreen'
 import { LearningScreen } from './screens/LearningScreen'
-import { Icon } from './components/LearningContent'
+import { Brand } from './components/Brand'
 import { ProgressNotice } from './components/TopicCompletion'
 import { useTopicProgress } from './useTopicProgress'
 import { createProgressRepository } from '../storage/indexedDbProgress'
@@ -42,7 +42,7 @@ export function LearningApp({ loadContent = loadCatalog, progressRepository, acc
   const hash = useSyncExternalStore(subscribeToRoute, readHash)
   const route = content.kind === 'ready' ? resolveRoute(hash, content.catalog) : null
   const title = route?.kind === 'card' ? route.card.title : 'Learn SQL'
-  useEffect(() => { document.title = `${title} | SQLFlashCards` }, [title])
+  useEffect(() => { document.title = `${title} | MindAtom - One concept at a time.` }, [title])
 
   return <div className="app-shell">
     <a className="skip-link" href="#main-content" onClick={(event) => {
@@ -50,7 +50,7 @@ export function LearningApp({ loadContent = loadCatalog, progressRepository, acc
       document.getElementById('main-content')?.focus()
     }}>Skip to content</a>
     <header className="site-header">
-      <a className="brand" href="#/topics" aria-label="SQLFlashCards home"><Icon kind="cards" className="brand-icon" /><span>SQLFlashCards</span></a>
+      <Brand />
       {accountControls ?? <span className="header-note">A little SQL, every day.</span>}
     </header>
     <main id="main-content" tabIndex={-1}>

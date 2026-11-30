@@ -4,6 +4,7 @@ import { ApiError } from './accountTypes.js'
 export const quarterHour = 15 * 60_000
 export const sessionDuration = 30 * 24 * 60 * 60_000
 export const hash = (value: string) => createHash('sha256').update(value).digest('hex')
+// Persisted verification identity, not branding: changing it would reject existing account stores.
 export const pepperMarker = (pepper: string) => createHmac('sha256', pepper).update('sqlflashcards-pin-pepper-v1').digest('hex')
 
 export class PinHasher {

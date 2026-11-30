@@ -23,7 +23,7 @@ function connectionConfig(connectionString: string, allowInsecureLocalhost: bool
     idleTimeoutMillis: 10_000,
     statement_timeout: 8_000,
     query_timeout: 10_000,
-    application_name: 'sqlflashcards',
+    application_name: 'mindatom',
   }
 }
 
@@ -39,6 +39,7 @@ export class PostgresAccountStore implements AccountRepository {
 
   static async open(connectionString: string, pepper: string, now: () => number = Date.now, options: StoreOptions = {}) {
     if (pepper.length < 32) throw new Error('The PIN pepper must contain at least 32 characters.')
+    // Keep the production data namespace; the MindAtom rename must not create an empty store.
     const schema = options.schema ?? 'sqlflashcards'
     if (!/^[a-z][a-z0-9_]{0,62}$/.test(schema)) throw new Error('Invalid database schema name.')
     const pool = new Pool(connectionConfig(connectionString, options.allowInsecureLocalhost === true))
@@ -64,6 +65,7 @@ export class PostgresAccountStore implements AccountRepository {
   }
 
   private async lock(client: PoolClient, key: string) {
+    // Preserve lock identities while old and new deployments can share the account database.
     await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1, 0))', [`sqlflashcards:${this.schema}:${key}`])
   }
 

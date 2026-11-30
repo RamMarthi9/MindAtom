@@ -2,7 +2,7 @@
 
 Last researched: November 21, 2026.
 
-This is the detailed learning index for SQLFlashCards: 14 modules covering SQL fundamentals, query writing, relational design, and advanced practice. It expands the [planned syllabus](syllabus.md) with numbered subtopics, learning outcomes, prerequisites, and links to primary references. The app teaches general SQL; database-specific examples must identify their engine and relevant version.
+This is the detailed learning index for MindAtom: 14 modules covering SQL fundamentals, query writing, relational design, and advanced practice. It expands the [planned syllabus](syllabus.md) with numbered subtopics, learning outcomes, prerequisites, and links to primary references. The app teaches general SQL; database-specific examples must identify their engine and relevant version.
 
 ## Scope and sources
 

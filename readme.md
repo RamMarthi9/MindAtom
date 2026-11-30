@@ -8,9 +8,9 @@ MindAtom is a SQL learning app being built around short flashcards, syllabus cov
 
 ## Try the online app
 
-The MindAtom release targets **[MindAtom](https://mindatom-rammarthi9.vercel.app)**; see the [release status](docs/project-artifacts/status.md) for deployment verification. Sign up with a unique name and four-digit PIN, open Basic queries or Joins, and mark a topic completed. Refresh, then sign out and back in to check that it stays saved. Create a second account to confirm its progress is separate. Local testing accounts are not copied online.
+Open **[MindAtom](https://mindatom-rammarthi9.vercel.app)**. Sign up with a unique name and four-digit PIN, open Basic queries or Joins, and mark a topic completed. Refresh, then sign out and back in to check that it stays saved. Create a second account to confirm its progress is separate. Local testing accounts are not copied online. If you already had an online account, sign in with the same name and PIN at the new address to retrieve your saved progress. The old website addresses redirect here; the new hostname requires a fresh sign-in.
 
-The website uses Vercel Hobby and Neon Free. Daily encrypted backups are enabled for 08:47 India time (03:17 UTC), retained for 30 days in a private repository; a production backup and isolated restoration passed on November 29, 2026. Provider quotas and delayed scheduled jobs can affect availability. See the [deployment runbook](docs/project-artifacts/deployment.md) for verification evidence and recovery instructions.
+The website uses Vercel Hobby and Neon Free. Daily encrypted backups are enabled for 08:47 India time (03:17 UTC), retained for 30 days in a private repository; a new production backup passed after the November 30 rename, and the earlier isolated production restore drill remains verified. Provider quotas and delayed scheduled jobs can affect availability. See the [deployment runbook](docs/project-artifacts/deployment.md) for verification evidence and recovery instructions.
 
 ## Run locally
 

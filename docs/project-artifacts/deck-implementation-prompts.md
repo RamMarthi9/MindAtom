@@ -2,6 +2,8 @@
 
 Proposed implementation pack, November 30, 2026. This document is a design deliverable; none of the prompts below has been executed as a feature implementation. Run only the stage explicitly requested by the user.
 
+**Current implementation note:** a separate, narrower Home/navigation request has implemented responsive Home, local Discover for the existing bundled SQL deck, and SQL details connected to the unchanged topics/cards. My collection and Create deck are honest unavailable destinations. This is not completion of D1 or full D2/D3: it adds no server deck identities, migrations, authorized catalogue API, bookmarks or PDF service. Preserve this working shell when implementing the remaining stages; start with D1's data foundation before enabling user-created or saved decks. Current route contracts are recorded in the [LLD](lld.md#screens-and-mockup-mapping).
+
 The [platform design](deck-platform-design.md) defines the proposed data and access contracts. The [clickable wireframes](deck-wireframes.html) and [walkthrough](deck-wireframe-guide.md) show the intended experience. Their sample uploads, generation, ownership and publishing controls are demonstrations, not live services.
 
 SQL Flashcards is the only preloaded public deck. PDF creation accepts any subject; users can create several decks within one subject or across subjects. New decks are private. Sharing is a separate, explicit action after review. The existing six cards and 14 SQL topics are the seed, not the separate 2,042-question research catalogue.

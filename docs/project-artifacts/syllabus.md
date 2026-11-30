@@ -4,6 +4,8 @@ This is the educational scope for MindAtom content. The app lists all 14 topics 
 
 Use the separate [SQL syllabus index](sql-syllabus-index.md) for numbered subtopics, prerequisites, learning outcomes, keyword lookup, and researched source links. This document retains the concise 14-topic checklist and coverage model.
 
+The Home and Discover screens present this same content as **SQL Flashcards**. Deck details lead to the existing 14-topic list; six cards across three populated topics are an availability count, not a completed curriculum or a new progress denominator. The Home/navigation change does not add cards or alter the syllabus.
+
 ## Coverage model
 
 A topic is **covered** when the learner explicitly marks it completed and **uncovered** otherwise; the interface calls these states **Completed** and **Incomplete**. A learner can return a topic to incomplete. Completion is separate from understanding: a completed topic can still contain cards that need revision.

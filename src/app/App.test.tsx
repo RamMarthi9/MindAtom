@@ -4,7 +4,7 @@ import { beforeEach, expect, test, vi } from 'vitest'
 import { loadCatalog } from '../content/catalog'
 import { LearningApp as App } from './App'
 
-beforeEach(() => { window.history.replaceState(null, '', '/') })
+beforeEach(() => { window.history.replaceState(null, '', '/#/topics') })
 
 function navigate(hash: string) {
   act(() => {

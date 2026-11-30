@@ -11,7 +11,7 @@ let factory: IDBFactory
 let repositories: ProgressRepository[]
 
 beforeEach(() => {
-  window.history.replaceState(null, '', '/')
+  window.history.replaceState(null, '', '/#/topics')
   factory = new IDBFactory()
   repositories = []
 })

@@ -8,11 +8,13 @@ The Stage 1 foundation provides React, strict TypeScript, Vite, ESLint, Vitest, 
 
 The November 25 hosting decision is Vercel for the website and Node API, with Neon PostgreSQL for private account data. The user selected free plans only and a fresh online account database; local test accounts remain untouched. Deployment and backup configuration are part of this stage, while provider access, live checks, and release state are tracked separately in [Project status](status.md). Android packaging remains future work.
 
+The November 30 Home/navigation implementation adds a responsive signed-in entry point based on the supplied web and Android wireframes. Home and Discover expose only the existing bundled SQL Flashcards deck; local search uses its title, subject and creator, and deck details lead to the unchanged topic/card flow. My collection and Create deck are reachable explanatory screens, with no bookmark persistence, PDF upload or generation. This narrow presentation change does not execute D1's deck-ID/database migration or the full D2/D3 platform stages. Existing account/session boundaries, progress storage and SQL content remain authoritative.
+
 ## Decisions
 
 | Area | Decision | Current status |
 | --- | --- | --- |
-| Interface | React and TypeScript with strict type checking | Topic and learning screens implemented |
+| Interface | React and TypeScript with strict type checking | Responsive Home/navigation, local SQL discovery/details, topic and learning screens implemented; collection/PDF destinations explain their unavailable state |
 | Development and build | Vite | Configured |
 | Source of truth | Public GitHub repository for code, content, tests, and documentation | Repository and PR workflow; account records remain private in Neon |
 | Learning content | General SQL topics in versioned JSON in Git; label database-specific syntax and behaviour in relevant examples | Runtime-validated catalogue with six starter cards and curriculum mappings |
@@ -25,6 +27,8 @@ The November 25 hosting decision is Vercel for the website and Node API, with Ne
 | SQL execution | Display examples; do not execute user-supplied SQL in the MVP | Examples and result tables displayed; no execution environment |
 
 ## Visual design reference
+
+The [web Home wireframe](mindatom-home-web-wireframe.png) and [Android Home wireframe](mindatom-home-android-wireframe.png), supplied November 30, govern the implemented Home/navigation layout. The white/lavender Home uses a shared logo, wrapping navigation, two learning choices and the real SQL deck. The complete original images remain preserved. Android here means a narrow responsive browser layout; native packaging remains planned.
 
 The user supplied this mockup on November 19, 2026 as the intended visual direction for both the Android app and the web browser experience.
 

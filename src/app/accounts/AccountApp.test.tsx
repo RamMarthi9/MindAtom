@@ -19,7 +19,7 @@ function response(value: unknown, status = 200) { return new Response(JSON.strin
 function record(topicId: string, covered: boolean, version = 1): TopicProgress { return { topicId, covered, version, coveredAt: covered ? instant : null, updatedAt: instant } }
 
 beforeEach(() => {
-  window.history.replaceState(null, '', '/')
+  window.history.replaceState(null, '', '/#/topics')
   signedIn = null
   saved = new Map([[alice.id, []], [bob.id, []]])
   failSession = false
@@ -69,6 +69,58 @@ async function ready(name = 'Mark Basic queries completed') {
   await waitFor(() => expect(button).toBeEnabled())
   return button
 }
+
+test('a new account starts at Home and keeps its PIN off the learning screen', async () => {
+  window.history.replaceState(null, '', '/')
+  render(<App />)
+  fireEvent.change(await screen.findByLabelText('Name'), { target: { value: 'Alice' } })
+  fireEvent.change(screen.getByLabelText('4-digit PIN'), { target: { value: '0123' } })
+  fireEvent.click(screen.getByRole('button', { name: 'Create account' }))
+  expect(await screen.findByRole('heading', { name: 'What would you like to learn?' })).toHaveFocus()
+  expect(screen.getByText('Alice', { selector: 'strong' })).toBeVisible()
+  expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('aria-current', 'page')
+  expect(screen.queryByLabelText('4-digit PIN')).not.toBeInTheDocument()
+  expect(fetchMock.mock.calls.filter(([path]) => typeof path === 'string' && path.startsWith('/api/progress/'))).toHaveLength(0)
+})
+
+test('sign-in restores a legacy card destination and its account-owned completion', async () => {
+  window.history.replaceState(null, '', '/#/topics/joins/cards/joins-left-basic')
+  saved.set(alice.id, [record('joins', true)])
+  render(<App />)
+  await signIn('Alice')
+  expect(await screen.findByRole('heading', { name: 'Left Join', level: 1 })).toHaveFocus()
+  await ready('Mark Joins incomplete')
+  expect(screen.queryByRole('region', { name: 'Answer' })).not.toBeInTheDocument()
+  expect(window.location.hash).toBe('#/topics/joins/cards/joins-left-basic')
+})
+
+test('Home navigation and switching accounts preserve separate saved progress', async () => {
+  window.history.replaceState(null, '', '/')
+  signedIn = alice
+  render(<App />)
+  await screen.findByRole('heading', { name: 'What would you like to learn?' })
+  fireEvent.click(screen.getByRole('link', { name: 'View deck' }))
+  await screen.findByRole('heading', { name: 'SQL Flashcards', level: 1 })
+  fireEvent.click(screen.getByRole('link', { name: 'Study SQL' }))
+  fireEvent.click(await ready())
+  await ready('Mark Basic queries incomplete')
+  fireEvent.click(screen.getByRole('link', { name: 'Home' }))
+  await screen.findByRole('heading', { name: 'What would you like to learn?' })
+  fireEvent.click(screen.getByRole('button', { name: 'Sign out' }))
+  await signIn('Bob')
+  await screen.findByRole('heading', { name: 'What would you like to learn?' })
+  fireEvent.click(screen.getByRole('link', { name: 'View deck' }))
+  await screen.findByRole('heading', { name: 'SQL Flashcards', level: 1 })
+  fireEvent.click(screen.getByRole('link', { name: 'Study SQL' }))
+  await ready()
+  expect(screen.getByText('0 of 14 topics completed')).toBeVisible()
+  fireEvent.click(screen.getByRole('button', { name: 'Sign out' }))
+  await signIn('Alice')
+  await ready('Mark Basic queries incomplete')
+  expect(screen.getByText('1 of 14 topics completed')).toBeVisible()
+  expect(saved.get(alice.id)).toEqual([record('basic-queries', true)])
+  expect(saved.get(bob.id)).toEqual([])
+})
 
 test('sign-up needs only a name and four-digit PIN and preserves a leading zero', async () => {
   render(<App />)

@@ -146,7 +146,7 @@ function AccountWorkspace({ account, loadContent, onLogout, onSessionInvalid }: 
   const [repository] = useState(() => createHttpProgressRepository(account.id, () => onSessionInvalid(account.id)))
   const [refresh, setRefresh] = useState(0)
   return <LearningApp loadContent={loadContent} progressRepository={repository} refreshProgressToken={refresh}
-    accountControls={<div className="account-controls"><span>Signed in as <strong>{account.name}</strong></span><button className="quiet-button" onClick={onLogout}>Sign out</button></div>}
+    accountControls={<div className="account-controls"><span className="account-identity">Signed in as <strong>{account.name}</strong></span><button className="quiet-button" onClick={onLogout}>Sign out</button></div>}
     importControls={<LegacyImport repository={repository} loadContent={loadContent} onImported={() => setRefresh((value) => value + 1)} />} />
 }
 

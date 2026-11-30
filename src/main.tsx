@@ -6,7 +6,7 @@ import './styles.css'
 const rootElement = document.getElementById('root')
 
 if (!rootElement) {
-  throw new Error('SQLFlashCards could not find its root element.')
+  throw new Error('MindAtom could not find its root element.')
 }
 
 createRoot(rootElement).render(

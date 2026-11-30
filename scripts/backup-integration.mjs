@@ -8,7 +8,7 @@ import { databaseEnvironment, queryDatabase } from './backup-process.mjs'
 
 const objectsQuery = "SELECT count(*) FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname NOT LIKE 'pg_%' AND n.nspname <> 'information_schema'"
 const temporaryRoot = resolve(tmpdir())
-const temporaryPrefix = 'sqlflashcards-backup-integration-'
+const temporaryPrefix = 'mindatom-backup-integration-'
 let temporary
 let stage = 'validating the disposable test databases'
 try {

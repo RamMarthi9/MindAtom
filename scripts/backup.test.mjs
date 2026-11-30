@@ -10,7 +10,7 @@ import { databaseEnvironment } from './backup-process.mjs'
 
 async function workspace(t) {
   const temporaryRoot = resolve(tmpdir())
-  const temporaryPrefix = 'sqlflashcards-backup-test-'
+  const temporaryPrefix = 'mindatom-backup-test-'
   const directory = await mkdtemp(join(temporaryRoot, temporaryPrefix))
   t.after(async () => {
     const target = resolve(directory)
@@ -80,7 +80,16 @@ test('backup keys are canonical base64 encoding exactly 32 bytes', () => {
   assert.equal(backupKey(encoded).toString('base64'), encoded)
 })
 
-test('database connection validation requires TLS and keeps credentials in child environment', () => {
+test('database connection validation requires TLS and keeps credentials in child environment', (t) => {
+  const privateSettings = ['SQLFLASHCARDS_PIN_PEPPER', 'MINDATOM_PIN_PEPPER', 'BACKUP_ENCRYPTION_KEY']
+  const originalSettings = privateSettings.map((name) => [name, process.env[name]])
+  t.after(() => {
+    for (const [name, value] of originalSettings) {
+      if (value === undefined) delete process.env[name]
+      else process.env[name] = value
+    }
+  })
+  for (const name of privateSettings) process.env[name] = 'test-only-parent-secret'
   assert.throws(() => databaseEnvironment('not a connection'))
   assert.throws(() => databaseEnvironment('postgresql://reader:secret@db.example/test?sslmode=disable'))
   const { env, databaseName } = databaseEnvironment('postgresql://reader:p%40ss@db.example:6432/learning?sslmode=require&channel_binding=require')
@@ -92,4 +101,6 @@ test('database connection validation requires TLS and keeps credentials in child
   assert.equal(env.PGCHANNELBINDING, 'require')
   assert.equal(env.BACKUP_ENCRYPTION_KEY, undefined)
   assert.equal(env.SQLFLASHCARDS_PIN_PEPPER, undefined)
+  assert.equal(env.MINDATOM_PIN_PEPPER, undefined)
+  assert.equal(env.PGAPPNAME, 'mindatom-backup')
 })

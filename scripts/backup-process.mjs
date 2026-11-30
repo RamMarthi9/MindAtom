@@ -20,12 +20,13 @@ export function databaseEnvironment(value, { allowLoopback = false } = {}) {
     PGSSLMODE: url.searchParams.get('sslmode') || (local && allowLoopback ? 'disable' : 'require'),
     PGCHANNELBINDING: url.searchParams.get('channel_binding') || 'prefer',
     PGCONNECT_TIMEOUT: '20',
-    PGAPPNAME: 'sqlflashcards-backup',
+    PGAPPNAME: 'mindatom-backup',
   })
   delete env.BACKUP_ENCRYPTION_KEY
   delete env.BACKUP_DATABASE_URL
   delete env.RESTORE_DATABASE_URL
   delete env.SQLFLASHCARDS_PIN_PEPPER
+  delete env.MINDATOM_PIN_PEPPER
   return { env, databaseName: decodeURIComponent(url.pathname.slice(1)), identity: `${url.hostname}:${url.port || '5432'}${url.pathname}` }
 }
 

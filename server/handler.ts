@@ -27,6 +27,7 @@ function clientAddress(request: IncomingMessage, trustedProxyAddress?: string) {
   return forwarded && isIP(forwarded) ? normalizedIp(forwarded) : peer
 }
 
+// Preserve the existing session namespace so a brand deployment does not sign learners out.
 const cookieName = 'sqlflashcards_session'
 function tokenFrom(request: IncomingMessage): string | null {
   const cookie = request.headers.cookie?.split(';').map((part) => part.trim()).find((part) => part.startsWith(`${cookieName}=`))?.slice(cookieName.length + 1)
@@ -104,7 +105,9 @@ export function createAccountHandler(options: AccountHandlerOptions) {
       return
     }
     const mutable = request.method !== 'GET' && request.method !== 'HEAD'
-    if (mutable && (request.headers.origin !== options.origin || request.headers['x-sqlflashcards-request'] !== '1' || request.headers['content-type']?.split(';')[0]?.trim() !== 'application/json')) throw new ApiError(403, 'request_rejected', 'This request could not be verified. Reload the website and try again.')
+    // Already-open clients may still send the original header during a deployment.
+    const verifiedRequest = request.headers['x-mindatom-request'] === '1' || request.headers['x-sqlflashcards-request'] === '1'
+    if (mutable && (request.headers.origin !== options.origin || !verifiedRequest || request.headers['content-type']?.split(';')[0]?.trim() !== 'application/json')) throw new ApiError(403, 'request_rejected', 'This request could not be verified. Reload the website and try again.')
     const token = tokenFrom(request)
     if (request.method === 'GET' && url.pathname === '/api/session') { json(response, 200, { account: await store.session(token) }); return }
     if (request.method === 'POST' && (url.pathname === '/api/signup' || url.pathname === '/api/login')) {

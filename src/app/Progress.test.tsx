@@ -123,7 +123,7 @@ test('keeps keyboard focus where the learner moved it while a filtered topic sav
   const reopen = screen.getByRole('button', { name: 'Mark Basic queries incomplete' })
   reopen.focus()
   fireEvent.click(reopen)
-  const home = screen.getByRole('link', { name: 'SQLFlashCards home' })
+  const home = screen.getByRole('link', { name: 'MindAtom home' })
   home.focus()
   await act(async () => { await finish!() })
   expect(screen.getByRole('heading', { name: 'No completed topics yet' })).toBeVisible()

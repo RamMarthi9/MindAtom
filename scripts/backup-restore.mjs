@@ -7,7 +7,7 @@ import { backupKey, decryptBackup } from './backup-crypto.mjs'
 import { databaseEnvironment, postgresProcess, queryDatabase } from './backup-process.mjs'
 
 const temporaryRoot = resolve(tmpdir())
-const temporaryPrefix = 'sqlflashcards-restore-'
+const temporaryPrefix = 'mindatom-restore-'
 let temporary
 let child
 try {

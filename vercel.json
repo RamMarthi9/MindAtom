@@ -4,6 +4,20 @@
   "installCommand": "npm ci",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "sqlflashcards-rammarthi9.vercel.app" }],
+      "destination": "https://mindatom-rammarthi9.vercel.app/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "sqlflashcards-beta.vercel.app" }],
+      "destination": "https://mindatom-rammarthi9.vercel.app/:path*",
+      "permanent": true
+    }
+  ],
   "functions": {
     "api/**/*.js": {
       "includeFiles": "src/content/catalog.json",

@@ -10,7 +10,7 @@ import { createAccountHandler } from './handler.js'
 
 const connectionString = process.env.TEST_DATABASE_URL
 const pepper = 'test-only-postgres-pepper-not-a-production-secret'
-const origin = 'https://sqlflashcards.example'
+const origin = 'https://mindatom.example'
 
 describe.skipIf(!connectionString)('real PostgreSQL account storage', () => {
   let schema: string
@@ -29,7 +29,7 @@ describe.skipIf(!connectionString)('real PostgreSQL account storage', () => {
   }
 
   beforeEach(async () => {
-    schema = `test_sqlflashcards_${randomUUID().replaceAll('-', '')}`
+    schema = `test_mindatom_${randomUUID().replaceAll('-', '')}`
     now = Date.parse('2026-11-25T12:00:00.000Z')
     const url = new URL(connectionString!)
     const local = ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname)
@@ -44,7 +44,7 @@ describe.skipIf(!connectionString)('real PostgreSQL account storage', () => {
     for (const opened of stores) await opened.close()
     stores.clear()
     for (const selectedSchema of schemas) {
-      if (!/^test_sqlflashcards_[a-f0-9]{32}$/.test(selectedSchema)) throw new Error('Refusing unexpected test schema cleanup')
+      if (!/^test_mindatom_[a-f0-9]{32}$/.test(selectedSchema)) throw new Error('Refusing unexpected test schema cleanup')
       await admin.query(`DROP SCHEMA IF EXISTS "${selectedSchema}" CASCADE`)
     }
     schemas.clear()
@@ -137,7 +137,7 @@ describe.skipIf(!connectionString)('real PostgreSQL account storage', () => {
   })
 
   test('initializes an empty schema safely across simultaneous cold starts and refuses unsupported schema versions', async () => {
-    const freshSchema = `test_sqlflashcards_${randomUUID().replaceAll('-', '')}`
+    const freshSchema = `test_mindatom_${randomUUID().replaceAll('-', '')}`
     const [first, second] = await Promise.all([open(freshSchema), open(freshSchema)])
     const account = await first.signup({ name: 'Alice', pin: '0123' }, '192.0.2.1')
     expect(await second.login({ name: 'Alice', pin: '0123' }, '192.0.2.2')).toEqual(account)
@@ -153,7 +153,7 @@ describe.skipIf(!connectionString)('real PostgreSQL account storage', () => {
     await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve))
     const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`
     async function request(path: string, method = 'GET', body?: unknown, cookie?: string, accountId?: string) {
-      return fetch(`${base}${path}`, { method, headers: { Origin: origin, 'Content-Type': 'application/json', 'X-SQLFlashCards-Request': '1', ...(cookie ? { Cookie: cookie } : {}), ...(accountId ? { 'X-Account-ID': accountId } : {}) }, ...(body === undefined ? {} : { body: JSON.stringify(body) }) })
+      return fetch(`${base}${path}`, { method, headers: { Origin: origin, 'Content-Type': 'application/json', 'X-MindAtom-Request': '1', ...(cookie ? { Cookie: cookie } : {}), ...(accountId ? { 'X-Account-ID': accountId } : {}) }, ...(body === undefined ? {} : { body: JSON.stringify(body) }) })
     }
     const aliceResponse = await request('/api/signup', 'POST', { name: 'Alice', pin: '0123' })
     expect(aliceResponse.status).toBe(200)

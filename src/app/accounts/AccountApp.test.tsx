@@ -80,7 +80,7 @@ test('sign-up needs only a name and four-digit PIN and preserves a leading zero'
   await ready()
   const signup = fetchMock.mock.calls.find(([path]) => path === '/api/signup')!
   expect(JSON.parse(signup[1]?.body as string)).toEqual({ name: 'Alice', pin: '0123' })
-  expect(new Headers(signup[1]?.headers).get('X-SQLFlashCards-Request')).toBe('1')
+  expect(new Headers(signup[1]?.headers).get('X-MindAtom-Request')).toBe('1')
   expect(signup[1]?.credentials).toBe('same-origin')
   expect(screen.queryByLabelText('4-digit PIN')).not.toBeInTheDocument()
 })

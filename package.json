@@ -1,8 +1,8 @@
 {
-  "name": "sqlflashcards",
+  "name": "mindatom",
   "private": true,
   "version": "0.1.0",
-  "description": "A SQL learning app built around flashcards and deliberate revision.",
+  "description": "MindAtom - One concept at a time. A SQL learning app built around flashcards and deliberate revision.",
   "type": "module",
   "engines": {
     "node": "^22.13.0 || ^24.0.0",

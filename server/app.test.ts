@@ -8,7 +8,7 @@ import { afterEach, beforeEach, expect, test } from 'vitest'
 import { createAccountServer, type AccountServerOptions } from './app.js'
 import type { Account, Progress } from './accountStore.js'
 
-const origin = 'https://sqlflashcards.example'
+const origin = 'https://mindatom.example'
 const pepper = 'a-test-only-pepper-which-is-not-a-production-secret'
 type Running = ReturnType<typeof createAccountServer>
 type SessionReply = { account: Account | null }
@@ -38,7 +38,7 @@ async function restart(options: Partial<AccountServerOptions> = {}) {
   await start(options)
 }
 beforeEach(async () => {
-  directory = await mkdtemp(join(tmpdir(), 'sqlflashcards-account-test-'))
+  directory = await mkdtemp(join(tmpdir(), 'mindatom-account-test-'))
   databasePath = join(directory, 'accounts.sqlite')
   now = Date.parse('2026-11-22T12:00:00.000Z')
   await start()
@@ -47,14 +47,14 @@ afterEach(async () => {
   for (const app of running) await app.close()
   running.clear()
   const withinTemporary = relative(tmpdir(), directory)
-  if (!withinTemporary.startsWith('sqlflashcards-account-test-') || withinTemporary.includes('..') || isAbsolute(withinTemporary)) throw new Error('Refusing unexpected cleanup path')
+  if (!withinTemporary.startsWith('mindatom-account-test-') || withinTemporary.includes('..') || isAbsolute(withinTemporary)) throw new Error('Refusing unexpected cleanup path')
   await rm(directory, { recursive: true, force: true })
 })
 
 async function call<T = ErrorReply>(method: string, path: string, body?: unknown, cookie?: string, accountId?: string, headers: Record<string, string> = {}) {
   const response = await fetch(`${url}${path}`, {
     method,
-    headers: { ...(method === 'GET' ? {} : { Origin: origin, 'Content-Type': 'application/json', 'X-SQLFlashCards-Request': '1' }), ...(cookie ? { Cookie: cookie } : {}), ...(accountId ? { 'X-Account-ID': accountId } : {}), ...headers },
+    headers: { ...(method === 'GET' ? {} : { Origin: origin, 'Content-Type': 'application/json', 'X-MindAtom-Request': '1' }), ...(cookie ? { Cookie: cookie } : {}), ...(accountId ? { 'X-Account-ID': accountId } : {}), ...headers },
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
   })
   const data: unknown = await response.json()
@@ -101,16 +101,29 @@ test('rejects cross-site or unverified writes including login and logout, withou
   expect(blocked.response.status).toBe(403)
   expect(blocked.response.headers.get('access-control-allow-origin')).toBeNull()
   const alice = await signup()
-  expect((await call('POST', '/api/login', { name: 'Alice', pin: '0123' }, undefined, undefined, { 'X-SQLFlashCards-Request': '' })).response.status).toBe(403)
+  expect((await call('POST', '/api/login', { name: 'Alice', pin: '0123' }, undefined, undefined, { 'X-MindAtom-Request': '' })).response.status).toBe(403)
   expect((await call('PUT', '/api/progress/basic-queries', { covered: true, expectedVersion: 0 }, alice.cookie, alice.account.id, { 'Content-Type': 'text/plain' })).response.status).toBe(403)
   expect((await call('POST', '/api/logout', {}, alice.cookie, alice.account.id, { Origin: '' })).response.status).toBe(403)
   expect((await call<SessionReply>('GET', '/api/session', undefined, alice.cookie)).data.account).toEqual(alice.account)
+})
+
+test('accepts already-open clients using the original header without weakening origin checks', async () => {
+  const alice = await signup()
+  const legacyHeaders = { 'X-MindAtom-Request': '', 'X-SQLFlashCards-Request': '1' }
+  const saved = await call<SaveReply>('PUT', '/api/progress/basic-queries', { covered: true, expectedVersion: 0 }, alice.cookie, alice.account.id, legacyHeaders)
+  expect(saved.response.status).toBe(200)
+  expect(saved.data).toEqual(expect.objectContaining({ kind: 'saved' }))
+  const blocked = await call('PUT', '/api/progress/basic-queries', { covered: false, expectedVersion: 1 }, alice.cookie, alice.account.id, { ...legacyHeaders, Origin: 'https://attacker.example' })
+  expect(blocked.response.status).toBe(403)
+  expect((await call<ProgressReply>('GET', '/api/progress', undefined, alice.cookie, alice.account.id)).data.progress)
+    .toEqual([expect.objectContaining({ covered: true, version: 1 })])
 })
 
 test('stores salted PIN hashes and session token hashes, sets protected cookies, and revokes logout', async () => {
   await restart({ secureCookies: true })
   const alice = await signup()
   const bob = await signup('Bob')
+  expect(alice.cookie).toMatch(/^sqlflashcards_session=/)
   expect(alice.setCookie).toContain('HttpOnly')
   expect(alice.setCookie).toContain('SameSite=Strict')
   expect(alice.setCookie).toContain('Secure')
@@ -239,13 +252,13 @@ test('refuses incompatible database versions or a wrong pepper without resetting
 test('serves only the built static directory and supplies CSP and no-store account responses', async () => {
   const staticDirectory = join(directory, 'dist')
   await mkdir(staticDirectory)
-  await writeFile(join(staticDirectory, 'index.html'), '<h1>SQLFlashCards</h1>')
+  await writeFile(join(staticDirectory, 'index.html'), '<h1>MindAtom</h1>')
   await writeFile(join(directory, 'private.txt'), 'private')
   await restart({ staticDirectory })
   const page = await fetch(`${url}/`)
   expect(page.status).toBe(200)
   expect(page.headers.get('content-security-policy')).toContain("frame-ancestors 'none'")
-  expect(await page.text()).toContain('SQLFlashCards')
+  expect(await page.text()).toContain('MindAtom')
   expect((await fetch(`${url}/%2e%2e%2fprivate.txt`)).status).toBe(404)
   expect((await call<SessionReply>('GET', '/api/session')).response.headers.get('cache-control')).toBe('no-store')
   expect(() => createAccountServer({ databasePath: ':memory:', pepper, origin: 'http://example.test', secureCookies: true })).toThrow('HTTPS')

@@ -7,6 +7,7 @@ import { Readable } from 'node:stream'
 import { finished, pipeline } from 'node:stream/promises'
 import { pathToFileURL } from 'node:url'
 
+// Retain the archive format identity so backups created before the MindAtom rename still restore.
 const magic = Buffer.from('SQLFCB01')
 const headerLength = magic.length + 12
 const tagLength = 16

@@ -4,7 +4,7 @@ import type { ProgressRepository } from '../../domain/progress'
 import { createProgressRepository } from '../../storage/indexedDbProgress'
 import { AccountApiError, accountRequest, authenticateAccount, createHttpProgressRepository, getSession, type Account } from '../../storage/httpProgress'
 import { LearningApp } from '../LearningApp'
-import { Icon } from '../components/LearningContent'
+import { Brand } from '../components/Brand'
 
 type SessionState =
   | { kind: 'loading' | 'signing-out' }
@@ -82,9 +82,13 @@ export function AccountApp({ loadContent }: { loadContent: () => Catalog }) {
     }
   }, [invalidate, update])
 
+  useEffect(() => {
+    if (session.kind !== 'account') document.title = 'MindAtom - One concept at a time.'
+  }, [session.kind])
+
   if (session.kind === 'account') return <AccountWorkspace key={session.account.id} account={session.account} loadContent={loadContent} onLogout={() => { void logout() }} onSessionInvalid={onSessionInvalid} />
   return <div className="app-shell account-shell">
-    <header className="site-header"><a className="brand" href="#/topics" aria-label="SQLFlashCards home"><Icon kind="cards" className="brand-icon" /><span>SQLFlashCards</span></a></header>
+    <header className="site-header"><Brand /></header>
     <main>
       {session.kind === 'guest' ? <AccountForm onAuthenticate={authenticate} notice={session.message} />
         : session.kind === 'error' ? <section className="account-card"><h1>We couldn’t connect to your account</h1><p role="alert">{session.message}</p><button className="primary-button" onClick={() => { if (session.retry === 'logout') void logout(); else void reload() }}>{session.retry === 'logout' ? 'Retry sign out' : 'Retry connection'}</button></section>

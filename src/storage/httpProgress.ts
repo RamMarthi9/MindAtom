@@ -26,7 +26,7 @@ export async function accountRequest(path: string, method: RequestMethod = 'GET'
   if (accountId) headers['X-Account-ID'] = accountId
   if (method !== 'GET') {
     headers['Content-Type'] = 'application/json'
-    headers['X-SQLFlashCards-Request'] = '1'
+    headers['X-MindAtom-Request'] = '1'
   }
   const controller = new AbortController()
   const cancel = () => { controller.abort() }

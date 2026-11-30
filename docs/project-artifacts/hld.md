@@ -10,6 +10,12 @@ The separate [SQL syllabus index](sql-syllabus-index.md) expands the same 14 lea
 
 ## Product scope
 
+### Proposed deck platform extension — November 30, 2026
+
+The user requested a home page with two paths: study shared flashcard decks or create a deck from a PDF for any subject. [Deck wireframes](deck-wireframes.html), the [deck platform design](deck-platform-design.md), and [implementation prompts](deck-implementation-prompts.md) specify this future extension. SQL Flashcards is the only preloaded public deck; creation can support any subject once implemented. Existing account identities and SQL progress are preserved. Owners can have multiple decks within one subject or across subjects. Owned decks, saved bookmarks and learner progress remain separate.
+
+This is design work only. The current app below still teaches SQL through its six starter cards. Proposed components add authorized deck discovery, private document storage, durable extraction/generation jobs and human-reviewed publication. User-generated documents/cards remain private server data unless the owner explicitly publishes a reviewed card revision; they are never automatically committed to the public source repository. Provider selection, limits and activation are later-stage decisions.
+
 The product is **MindAtom - One concept at a time.** The [branding reference](branding.md) supplies the new identity and logo; the original mockup still governs the learning layout. Branding is shared by the website and the future Android wrapper. This rename does not expand the curriculum beyond SQL or create a native Android package.
 
 The learning experience will provide topic selection, questions and answer reveal, Definition, Concept, Examples, and Syntax sections, performance feedback, covered/uncovered topics, revision counts, and proficiency levels. Revision scheduling must support the requested 1, 3, 5, 7, 20, and 30 day rule once its timing semantics are defined.

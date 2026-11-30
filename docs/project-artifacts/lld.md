@@ -6,6 +6,8 @@ The application consists of a React/TypeScript client, versioned JSON learning c
 
 ## Design choices and unresolved policies
 
+The November 30 [deck platform proposal](deck-platform-design.md) adds a future `Subject → Deck → Card` hierarchy, reusing the authenticated account ID as human owner identity. It defines stable global IDs and legacy aliases, separate draft/ready/published revisions, authorized search before pagination, Owned/Saved collections, and durable PDF job states. The [screen guide](deck-wireframe-guide.md) maps interactions to the [wireframes](deck-wireframes.html); the [prompt pack](deck-implementation-prompts.md) defines the implementation stages. These are proposed contracts, not additions already present in the application. The existing SQL route/content/progress contracts below remain the migration baseline.
+
 The content hierarchy, tile interaction, hash navigation, explicit topic completion, and account persistence are implemented in this stage. Feedback and review activity records remain proposed; actual verification belongs in status:
 
 | Area | Choice and delivery status |

@@ -8,7 +8,7 @@ Sign up with a unique name and a PIN containing exactly four digits. The PIN is 
 
 This is a PIN, not a WebAuthn/device passkey. Four digits provide only 10,000 possible values. Slow hashing, a separate server secret, and attempt limits reduce guessing risk but do not make this a strong credential or a design for sensitive personal records. No email address is collected, and forgotten-PIN recovery is not implemented; the app must state this limitation without adding more sign-up fields.
 
-After sign-in, the learner sees the account's own completed/incomplete topics and can sign out. Switching accounts replaces the learning instance and clears the previous account's displayed records. A session check runs when the app starts and returns to the foreground. Authentication errors show a sign-in/retry state; the app never silently saves account progress to anonymous browser storage.
+After sign-in, an empty URL opens Home; an existing hash link keeps its requested destination. The shared header shows the signed-in name and sign-out control. SQL deck details lead to the account's own completed/incomplete topics, and My collection links to that working progress while explaining that owned/saved decks are not available yet. Navigation does not change account ownership or write completion. Switching accounts replaces the learning instance and clears the previous account's displayed records. A session check runs when the app starts and returns to the foreground. Authentication errors show a sign-in/retry state; the app never silently saves account progress to anonymous browser storage.
 
 ## Data ownership
 

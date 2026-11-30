@@ -8,13 +8,15 @@ The application consists of a React/TypeScript client, versioned JSON learning c
 
 The November 30 [deck platform proposal](deck-platform-design.md) adds a future `Subject → Deck → Card` hierarchy, reusing the authenticated account ID as human owner identity. It defines stable global IDs and legacy aliases, separate draft/ready/published revisions, authorized search before pagination, Owned/Saved collections, and durable PDF job states. The [screen guide](deck-wireframe-guide.md) maps interactions to the [wireframes](deck-wireframes.html); the [prompt pack](deck-implementation-prompts.md) defines the implementation stages. These are proposed contracts, not additions already present in the application. The existing SQL route/content/progress contracts below remain the migration baseline.
 
+The responsive Home/navigation layer uses the existing bundled catalogue without implementing the proposal's database migration. `DeckScreens.tsx` contains Home, local Discover, SQL deck details, and explicit unavailable states for My collection and Create deck. The single `sql-flashcards` route label identifies this bundled presentation only; it is not a server-generated deck UUID or a new persisted identity. Topic-progress records keep their existing account/topic keys.
+
 The content hierarchy, tile interaction, hash navigation, explicit topic completion, and account persistence are implemented in this stage. Feedback and review activity records remain proposed; actual verification belongs in status:
 
 | Area | Choice and delivery status |
 | --- | --- |
 | Content hierarchy | A topic is one of the 14 syllabus groups. A flashcard tests one question/concept within a topic. `joins` contains card `joins-left-basic`, displayed as Left Join. |
 | Tile interaction | Definition, Concept, Examples, and Syntax buttons toggle one inline section panel below the tile grid. |
-| Navigation | Hash routes with validated topic/card IDs and browser Back/Forward support. No router package is currently installed. |
+| Navigation | Home is the signed-in default. Shared navigation opens local Discover, SQL deck details and honest collection/PDF unavailable states; existing topic/card routes and browser Back/Forward remain supported. No router package is installed. |
 | Screen state | An account/session boundary owns the learning instance. Progress is shared across topic/card screens for that account and discarded from the visible session on sign-out or identity change. |
 | Topic completion | Explicit Completed/Incomplete actions, All/Completed/Incomplete filters, and an active-topic progress summary. Reading cards never automatically completes a topic. |
 | Feedback | After revealing an answer, the learner chooses Need practice, With help, or Confident. These are self-reports, not automatic SQL grading. |
@@ -30,12 +32,17 @@ Use the same [MindAtom branding](branding.md) on the account and learning screen
 
 | Route | Screen | Behaviour |
 | --- | --- | --- |
+| Empty hash or `#/home` | Home | Implemented: supplied-logo header, two learning choices, and the real SQL deck with catalogue-derived availability counts. |
+| `#/discover` | Discover | Implemented: local search of the single bundled SQL deck by All, Subject, Creator or Deck title, subject filtering, result count, no-match recovery and Clear filters. No server catalogue or pagination is implied. |
+| `#/decks/sql-flashcards` | SQL deck details | Implemented: actual card/topic availability and a Study SQL link to the existing topic list. No bookmark or ownership action. |
+| `#/library` | My collection | Implemented destination explains that owned/saved decks are not available and links to existing account-owned SQL topic progress. No fabricated saved collection. |
+| `#/decks/new` | Create deck | Implemented destination explains that PDF creation is not available; it provides no file input, upload or simulated generation. |
 | `#/topics` | Topic list | Implemented: all 14 topic headings, links to available cards, progress summary, completion controls, and All/Completed/Incomplete filters. Topics without cards show Content coming soon and cannot be newly completed. |
 | `#/topics/:topicId/cards/:cardId` | Learning screen | Implemented: concept hero, question/reveal, four inline sections, bounded previous/next controls, and the topic's explicit completion control. Review, revision count, and proficiency widgets are hidden until their later stages. |
 | `#/revisions` | Due revisions | Planned: once scheduling is enabled, list active cards with saved due dates at or before the supplied current time. Currently treated as unavailable. |
 | Unknown route or ID | Missing content view | Explain that the item is unavailable and provide a return to Topics. Never substitute an unrelated card silently. |
 
-An unauthenticated visitor sees the account screen; an empty learning URL opens Topics after sign-in. Validate that a card belongs to the route's topic. Route changes, browser Back/Forward, and reload reset answer visibility and the open section without writing progress. In the later review stage, route changes also reset unsubmitted feedback while staged submissions remain recoverable. A late request from a previous account must never populate the current account's screen.
+An unauthenticated visitor sees the account screen; an empty learning URL opens Home after sign-in. A supplied hash destination remains available after authentication. Validate that a card belongs to the route's topic. Route changes, browser Back/Forward, and reload reset answer visibility and the open section without writing progress. The account-bound progress coordinator remains mounted when changing destinations. In the later review stage, route changes also reset unsubmitted feedback while staged submissions remain recoverable. A late request from a previous account must never populate the current account's screen.
 
 The tree and component contracts below describe the target decomposition, not a requirement for one file per box. The current `LearningScreen` directly owns the hero, prompt, disclosure controls, and card navigation; `LearningContent` renders section blocks and diagrams. Completion controls and saved-state feedback are implemented; feedback, revisions, and proficiency components remain future work.
 
@@ -45,9 +52,13 @@ App
     AccountForm or session-loading/error state
     AccountWorkspace (keyed by account ID)
       LearningApp
-        AppHeader with account controls
-        LegacyImport
+        AppHeader with supplied logo, primary navigation and account controls
         RouteView
+          HomeScreen
+          DiscoverScreen
+          SqlDeckScreen
+          CollectionScreen (unavailable explanation)
+          CreateDeckScreen (unavailable explanation)
           TopicListScreen
             CoverageSummary
             TopicFilters
@@ -63,6 +74,7 @@ App
             ProficiencyIndicator (future)
             CardNavigation
           DueRevisionsScreen (future)
+        LegacyImport
         StatusMessage
 ```
 
@@ -83,6 +95,8 @@ App
 The current header, hero, and four coloured tiles follow the mockup's hierarchy, with question/reveal and card navigation added for practice. The revision row, proficiency indicator, and feedback controls remain planned. Reference tiles may contain clues; opening them does not count as a review. The later review stage must record whether references were used so its scoring policy can account for assisted practice.
 
 ## Layout and accessibility
+
+Home and the surrounding navigation follow the newer white/lavender web and Android references: two learning-choice cards sit side by side on wider screens and stack at narrow widths; the header wraps navigation while retaining the account name and sign-out control. The complete supplied logo appears once in that header without duplicated adjacent wordmark text. Native hash links preserve browser history, the active destination uses `aria-current`, and screen headings receive focus when navigating. This responsive web implementation does not create an Android package.
 
 Use lavender for the page, a deep purple gradient for the hero and selected proficiency, coral for Definition, yellow for Concept, mint for Examples, and blue for Syntax. Match final colours against the saved mockup and verify readable contrast during implementation; exact colour values and typography are not inferred measurements from the image.
 

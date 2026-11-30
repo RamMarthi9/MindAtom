@@ -2,6 +2,8 @@
 
 Design proposal, November 30, 2026. This change creates wireframes and implementation prompts; it does not enable new application features or processing services.
 
+**Subsequent Home/navigation implementation:** the running application now uses these Home references for a responsive signed-in shell. Home, local Discover and SQL deck details connect to the existing SQL topics and cards. The real account name replaces the illustrative Demo learner. My collection and Create deck explain that bookmarks and PDF creation are not available yet; they do not simulate successful saves, uploads or generated cards. The interactive HTML below remains a separate, disposable prototype of the larger future platform. Actual application checks and publication state are recorded in [Project status](status.md).
+
 Open [the interactive wireframes](deck-wireframes.html) in a browser. Use the screen selector to inspect all eight screens, or follow the buttons as a learner. Desktop and Mobile switch the preview width. The Reset demo button restores the initial SQL-only catalogue. Everything is local demonstration state; reload discards it. Choosing a PDF reads only its filename, never its bytes, and sends nothing over the network.
 
 The supplied MindAtom logo remains the canonical asset. The [original learning mockup](app-design-reference.png) remains unchanged. This new reference defines the proposed deck navigation around the existing learning experience.
@@ -17,7 +19,7 @@ On November 30, 2026, the user supplied the following screenshots, identified th
 | Web app | [Web Home wireframe](mindatom-home-web-wireframe.png) | `AIR_Screenshot_2026-11-30_15-13-11.png` |
 | Android | [Android Home wireframe](mindatom-home-android-wireframe.png) | `AIR_Screenshot_2026-11-30_15-13-30.png` |
 
-The web layout places the two learning choices side by side; the Android layout wraps navigation and stacks the choices. Both show the MindAtom logo, Home/Discover/My collection/Create deck navigation, and the initial SQL Flashcards deck. “Demo learner” is an illustrative account label. Discovery, collections, PDF creation and sharing are proposed features, and the Android image is a design reference rather than evidence of a built Android package. Use the interactive prototype and implementation handoff below for the other screens and states; saving these images does not authorize feature implementation.
+The web layout places the two learning choices side by side; the Android layout wraps navigation and stacks the choices. Both show the MindAtom logo, Home/Discover/My collection/Create deck navigation, and the initial SQL Flashcards deck. “Demo learner” is an illustrative account label. The current implementation supplies this Home/navigation and local SQL discovery; server-backed discovery, owned/saved collections, PDF creation and sharing remain proposed. The Android image guides the responsive browser layout and is not evidence of a built Android package. Use the interactive prototype and implementation handoff below for the other future screens and states.
 
 ## Scope and assumptions
 

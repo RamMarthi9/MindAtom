@@ -10,11 +10,17 @@ The separate [SQL syllabus index](sql-syllabus-index.md) expands the same 14 lea
 
 ## Product scope
 
+### Implemented Home and navigation — November 30, 2026
+
+The signed-in app now opens Home, following the supplied [web](mindatom-home-web-wireframe.png) and [Android](mindatom-home-android-wireframe.png) layouts. The shared navigation provides Home, Discover, My collection and Create deck. Discover searches the one bundled SQL Flashcards deck by title, subject or creator; deck details lead to the existing topic list and learning cards. Card and populated-topic counts come from the validated catalogue. This is a client presentation layer over existing SQL content, not a new shared-deck service.
+
+My collection and Create deck explain that bookmarks and PDF creation are not available yet, with links back to working SQL learning and progress. The real account name and sign-out control remain available. Existing account sessions, topic-progress storage, explicit legacy import and topic/card deep links retain their current contracts. No database migration, upload, model call, new hosting service or Android package is introduced.
+
 ### Proposed deck platform extension — November 30, 2026
 
 The user requested a home page with two paths: study shared flashcard decks or create a deck from a PDF for any subject. [Deck wireframes](deck-wireframes.html), the [deck platform design](deck-platform-design.md), and [implementation prompts](deck-implementation-prompts.md) specify this future extension. SQL Flashcards is the only preloaded public deck; creation can support any subject once implemented. Existing account identities and SQL progress are preserved. Owners can have multiple decks within one subject or across subjects. Owned decks, saved bookmarks and learner progress remain separate.
 
-This is design work only. The current app below still teaches SQL through its six starter cards. Proposed components add authorized deck discovery, private document storage, durable extraction/generation jobs and human-reviewed publication. User-generated documents/cards remain private server data unless the owner explicitly publishes a reviewed card revision; they are never automatically committed to the public source repository. Provider selection, limits and activation are later-stage decisions.
+The full deck platform remains a design proposal beyond the implemented Home/navigation layer above. The current app still teaches SQL through its six starter cards. Proposed components add server-authorized deck discovery, private document storage, durable extraction/generation jobs and human-reviewed publication. User-generated documents/cards remain private server data unless the owner explicitly publishes a reviewed card revision; they are never automatically committed to the public source repository. Provider selection, limits and activation are later-stage decisions.
 
 The product is **MindAtom - One concept at a time.** The [branding reference](branding.md) supplies the new identity and logo; the original mockup still governs the learning layout. Branding is shared by the website and the future Android wrapper. This rename does not expand the curriculum beyond SQL or create a native Android package.
 
@@ -47,7 +53,7 @@ flowchart TD
 
 | Component | Responsibility | Current state |
 | --- | --- | --- |
-| React screens | Show topics, learning cards, completion, and later due revisions. | Topic list, question/reveal, four inline sections, bounded card navigation, explicit completion controls, filters, and progress summary implemented. |
+| React screens | Show Home, bundled-deck discovery/details, topics, learning cards and completion. | Responsive Home/navigation, local SQL search/details, topic list, question/reveal, four inline sections, bounded card navigation, completion controls, filters and progress summary implemented. Collection/PDF routes explain their unavailable state. |
 | Learning coordinator | Load content and progress, validate actions, save results, and refresh the screen. | Content/routes and topic-progress loading, saving, retry, and focus/visibility refresh implemented; review workflows remain planned. |
 | Content reader | Load and validate reviewed topics and cards from versioned JSON. | Bundled JSON with runtime validation, 14 topic records, and six starter cards. |
 | Domain rules | Calculate coverage, revision counts, due dates, and proficiency. | Explicit topic completion and active-syllabus coverage implemented; review counting, scheduling, and scoring remain open. |
@@ -145,4 +151,4 @@ Before implementing the corresponding features, settle these decisions:
 - How content IDs and saved-data versions evolve as the authored catalogue and learner records grow.
 - Whether reminders require closed-app delivery, and whether offline launch or progress export is needed for the first release.
 
-The immediate delivery step is to complete the Vercel/Neon provisioning, verify HTTPS and two-account persistence in a real browser, and prove backup restoration before declaring the website ready. Then expand the reviewed card collection and settle what counts as a revision before adding durable review history and counts. Scheduling/proficiency rules and Android packaging remain separate delivery steps.
+The Home/navigation change uses the existing hosting and account storage; its checks and publication state belong in Project status. The next deck-platform step is the D1 identity and migration foundation before adding real owned/saved collections or user-created decks. Continue targeted real-browser account and responsive-layout verification, expand the reviewed SQL card collection, and settle what counts as a revision before adding durable review history and counts. Scheduling/proficiency rules and Android packaging remain separate delivery steps.

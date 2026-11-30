@@ -2,6 +2,8 @@
 
 Proposed design, November 30, 2026. This document specifies the requested home page, shared-deck discovery, personal collection, and PDF-to-flashcard workflow. It does not claim these features are implemented or authorize a service purchase, database migration, or production release. Use it with the [wireframes](deck-wireframes.html) and [implementation prompts](deck-implementation-prompts.md).
 
+**Implemented boundary:** the subsequent Home/navigation change implements a responsive signed-in Home, local search of the bundled SQL deck, and SQL details leading to existing topics/cards. My collection and Create deck display explicit unavailable states. That presentation uses `#/decks/sql-flashcards` as a local route label and leaves all current account/topic identities and storage unchanged. The server deck model, UUID manifest, migrations, owned/saved collections, public revisions and PDF pipeline specified below remain proposed. See the [LLD](lld.md#screens-and-mockup-mapping) for the current routes.
+
 ## Existing app and proposed scope
 
 The inspected app has React, strict TypeScript, Vite, name/PIN accounts, server sessions, six bundled SQL cards, 14 SQL topics, and account-owned topic completion. Hosted records use Neon PostgreSQL; local development uses SQLite. `src/content/catalog.ts`, `src/app/routes.ts`, `src/domain/progress.ts`, and `server/handler.ts` define the current contracts. Account IDs are already server-generated UUIDs. Existing routes and database records must continue to work.

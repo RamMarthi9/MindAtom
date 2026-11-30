@@ -12,6 +12,17 @@ Open **[MindAtom](https://mindatom-rammarthi9.vercel.app)**. Sign up with a uniq
 
 The website uses Vercel Hobby and Neon Free. Daily encrypted backups are enabled for 08:47 India time (03:17 UTC), retained for 30 days in a private repository; a new production backup passed after the November 30 rename, and the earlier isolated production restore drill remains verified. Provider quotas and delayed scheduled jobs can affect availability. See the [deployment runbook](docs/project-artifacts/deployment.md) for verification evidence and recovery instructions.
 
+## Proposed web and Android wireframes
+
+These user-supplied wireframes show the planned Home, Discover, My collection, and Create deck experience. They are design references for future implementation; PDF generation, sharing, and an Android package are not yet available.
+
+| Web app wireframe | Android wireframe |
+| --- | --- |
+| <img src="docs/project-artifacts/mindatom-home-web-wireframe.png" alt="Proposed MindAtom web Home screen with side-by-side study and deck creation choices" width="560"> | <img src="docs/project-artifacts/mindatom-home-android-wireframe.png" alt="Proposed MindAtom Android Home screen with wrapped navigation and stacked learning choices" width="220"> |
+| [Open full-size web wireframe](docs/project-artifacts/mindatom-home-web-wireframe.png) | [Open full-size Android wireframe](docs/project-artifacts/mindatom-home-android-wireframe.png) |
+
+Both images were supplied on November 30, 2026 and are preserved unchanged in [Project artifacts](docs/project-artifacts/README.md). See the [screen guide and source notes](docs/project-artifacts/deck-wireframe-guide.md#user-supplied-home-screen-references), [interactive wireframes](docs/project-artifacts/deck-wireframes.html), [deck platform design](docs/project-artifacts/deck-platform-design.md), and [staged implementation prompts](docs/project-artifacts/deck-implementation-prompts.md).
+
 ## Run locally
 
 Use Node.js 22.13 or newer within Node 22, or Node 24, with npm 10 or newer. The `.nvmrc` selects Node 22; Vercel uses Node 24. Run these commands from the `MindAtom` repository root:
@@ -129,21 +140,6 @@ Topic selection, answer reveal, inline learning sections, card navigation, and s
 All design, status, syllabus, and visual reference artifacts live in [Project artifacts](docs/project-artifacts/README.md). See [Project status](docs/project-artifacts/status.md) for progress, the [High level design](docs/project-artifacts/hld.md) for system components and delivery, the [Low level design](docs/project-artifacts/lld.md) for component contracts and interactions, [Architecture](docs/project-artifacts/architecture.md) for technical decisions, and [Planned syllabus](docs/project-artifacts/syllabus.md) for the learning scope.
 
 The separate [SQL syllabus index](docs/project-artifacts/sql-syllabus-index.md) contains numbered subtopics, learning outcomes, prerequisites, and source references.
-
-## Proposed web and Android wireframes
-
-The user-supplied [web Home wireframe](docs/project-artifacts/mindatom-home-web-wireframe.png) and [Android Home wireframe](docs/project-artifacts/mindatom-home-android-wireframe.png), received November 30, 2026, are saved unchanged for future implementation. They illustrate the proposed Home, Discover, My collection, and Create deck experience. These screens, PDF generation, and sharing are design proposals; an Android package has not been built.
-
-<details>
-<summary>Preview the web and Android wireframes</summary>
-
-| Web app | Android |
-| --- | --- |
-| <img src="docs/project-artifacts/mindatom-home-web-wireframe.png" alt="Proposed MindAtom web Home screen with side-by-side study and deck creation choices" width="560"> | <img src="docs/project-artifacts/mindatom-home-android-wireframe.png" alt="Proposed MindAtom Android Home screen with wrapped navigation and stacked learning choices" width="220"> |
-
-</details>
-
-See the [screen guide and source notes](docs/project-artifacts/deck-wireframe-guide.md#user-supplied-home-screen-references), [interactive wireframes](docs/project-artifacts/deck-wireframes.html), [deck platform design](docs/project-artifacts/deck-platform-design.md), and [staged implementation prompts](docs/project-artifacts/deck-implementation-prompts.md). The original learning mockup and earlier prototype previews remain preserved in [Project artifacts](docs/project-artifacts/README.md).
 
 ## Contributing
 
